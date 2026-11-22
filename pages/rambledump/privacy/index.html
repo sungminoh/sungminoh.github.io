@@ -38,7 +38,7 @@
 <main>
 
 <h1>Rambledump — Privacy Policy</h1>
-<p class="meta">Effective 22 September 2026 · Developer: Sungmin Oh</p>
+<p class="meta">Effective 22 November 2026 · Developer: Sungmin Oh</p>
 <p class="langs"><a href="#ko">한국어로 보기 ↓</a></p>
 
 <p class="lede"><strong>Rambledump does not collect your data.</strong> There is no account,
@@ -60,6 +60,11 @@ no way to read them.</p>
   <tr><td>Search index, tags, previews</td>
       <td>A local database on your device. It is derived from your notes and can be rebuilt
           from them.</td></tr>
+  <tr><td>Agent activity (changes Chat or a connected AI tool made)</td>
+      <td>A local database on your device and your <strong>private</strong> iCloud (CloudKit)
+          database, so the record and its undo follow you across devices.</td></tr>
+  <tr><td>Notes shared with you</td>
+      <td>Apple's CloudKit shared database, and a copy on your device so you can read them.</td></tr>
   <tr><td>App settings</td>
       <td>On your device, with a defined subset mirrored across your devices through
           iCloud Key-Value Storage. Note text is never stored there.</td></tr>
@@ -76,7 +81,7 @@ archive. The default provider is <strong>Apple Intelligence, which runs on your 
 in that mode your notes are not sent to any AI company. (Apple may process some requests
 on Apple's Private Cloud Compute; you can turn that behaviour off in the app.)</p>
 
-<p>The other three providers are <strong>opt-in and require your own API key</strong>. If
+<p>The other providers are <strong>opt-in and require your own API key</strong>. If
 you do not enter a key, nothing is ever sent to them. When you do enter a key and select
 a provider, the app sends requests <em>directly from your device</em> to that company —
 never through any server of the developer:</p>
@@ -86,6 +91,7 @@ never through any server of the developer:</p>
   <tr><td>OpenAI</td><td><code>api.openai.com</code></td></tr>
   <tr><td>Anthropic</td><td><code>api.anthropic.com</code></td></tr>
   <tr><td>Google Gemini</td><td><code>generativelanguage.googleapis.com</code></td></tr>
+  <tr><td>A server you choose (OpenAI-compatible)</td><td>The address you enter, for example a model server on your own network</td></tr>
 </table>
 
 <p>What is sent depends on the feature:</p>
@@ -94,8 +100,10 @@ never through any server of the developer:</p>
       list of tags already used in your archive.</li>
   <li><strong>Tidy</strong> — the text of the note you asked to tidy, verbatim.</li>
   <li><strong>Chat</strong> — your messages, and the content of notes the assistant
-      retrieves while answering. The assistant has read-only access to your archive; it
-      cannot modify or delete notes.</li>
+      retrieves while answering. It can only read notes in the list you are looking at
+      (your current filter). When you ask, it can also create a note or change a note's
+      mode, tags or collections; it cannot edit a note's text or delete notes. Every such
+      change is listed under Agent activity, where it can be undone.</li>
 </ul>
 <p>Technical metadata stored at the top of each note (timestamps, device name, schema
 fields) is removed before the text is sent.</p>
@@ -108,12 +116,26 @@ fields) is removed before the text is sent.</p>
   those requests is with that company; please review their privacy policies.</p>
 </div>
 
-<h3>2.2 Link previews</h3>
+<h3>2.2 Sharing with people you invite</h3>
+<p>Nothing is shared unless you share it. When you share a note, a collection or a filtered
+view, its content is sent through Apple's CloudKit sharing to the people you invite, and
+appears in the app on their devices. Only those people can open it, and they can only read
+it. You can stop sharing at any time.</p>
+
+<h3>2.3 AI tools on your Mac</h3>
+<p><strong>Off by default, Mac only.</strong> If you turn on the built-in MCP server, AI tools
+you run on the same Mac can connect to it. It accepts connections only from that Mac
+(<code>127.0.0.1</code>) and only from tools holding a token you issued. A connected tool can
+search and read notes in your current list and, like Chat, create notes or change a note's
+mode, tags or collections. What that tool does with what it reads is governed by that tool
+and whoever provides it.</p>
+
+<h3>2.4 Link previews</h3>
 <p><strong>Off by default.</strong> If you turn it on, the app fetches the title and
 preview image of web links you write in your notes, which means contacting the website
 you linked to. No other information about you is sent.</p>
 
-<h3>2.3 Apple services</h3>
+<h3>2.5 Apple services</h3>
 <p>iCloud Drive, CloudKit and iCloud Keychain are provided by Apple under
 <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>. Your data in
 them belongs to your Apple Account.</p>
@@ -134,6 +156,8 @@ content of your notes.</p>
   <li><strong>Siri / Shortcuts</strong> — to capture a note by voice command.</li>
   <li><strong>Share extension</strong> — when you share a web page to Rambledump, the page
       text is extracted on your device to create the note.</li>
+  <li><strong>Local network</strong> — only to reach an AI server address you set that is on
+      your local network.</li>
 </ul>
 <p>Rambledump does <strong>not</strong> use location, the microphone, contacts, calendars,
 or health data.</p>
@@ -165,7 +189,7 @@ effective date.</p>
 <hr class="lang">
 
 <h1 id="ko" style="margin-top:3rem">Rambledump — 개인정보처리방침</h1>
-<p class="meta">시행일 2026년 9월 22일 · 개발자: 오성민</p>
+<p class="meta">시행일 2026년 11월 22일 · 개발자: 오성민</p>
 
 <p class="lede"><strong>Rambledump는 사용자의 데이터를 수집하지 않습니다.</strong> 계정도,
 분석 도구도, 추적도, 광고도, 크래시 리포팅 서비스도 없습니다. 작성한 노트는
@@ -185,6 +209,11 @@ effective date.</p>
           개발자는 접근할 수 없습니다.</td></tr>
   <tr><td>검색 색인 · 태그 · 미리보기</td>
       <td>기기의 로컬 데이터베이스. 노트에서 파생된 캐시라 언제든 다시 만들 수 있습니다.</td></tr>
+  <tr><td>에이전트 활동(챗이나 연결한 AI 도구가 바꾼 기록)</td>
+      <td>기기의 로컬 데이터베이스와 사용자의 <strong>개인</strong> iCloud(CloudKit)
+          데이터베이스. 기록과 되돌리기가 여러 기기에서 이어집니다.</td></tr>
+  <tr><td>다른 사람이 공유한 노트</td>
+      <td>Apple CloudKit 공유 데이터베이스, 그리고 읽을 수 있도록 기기 안에 두는 사본.</td></tr>
   <tr><td>앱 설정</td>
       <td>기기에 저장되며, 정해진 일부 항목만 iCloud 키-값 저장소로 기기 간 동기화됩니다.
           노트 본문은 이곳에 저장되지 않습니다.</td></tr>
@@ -201,7 +230,7 @@ effective date.</p>
 노트가 어떤 AI 회사로도 전송되지 않습니다. (Apple이 일부 요청을 Apple의 프라이빗 클라우드
 컴퓨팅에서 처리할 수 있으며, 앱에서 끌 수 있습니다.)</p>
 
-<p>나머지 세 곳은 <strong>선택 사항이며 사용자 본인의 API 키가 필요합니다.</strong> 키를
+<p>나머지 제공자는 <strong>선택 사항이며 사용자 본인의 API 키가 필요합니다.</strong> 키를
 넣지 않으면 아무것도 전송되지 않습니다. 키를 넣고 제공자를 선택하면, 앱은
 <em>기기에서 해당 회사로 직접</em> 요청을 보냅니다. 개발자의 서버를 거치지 않습니다.</p>
 
@@ -210,6 +239,7 @@ effective date.</p>
   <tr><td>OpenAI</td><td><code>api.openai.com</code></td></tr>
   <tr><td>Anthropic</td><td><code>api.anthropic.com</code></td></tr>
   <tr><td>Google Gemini</td><td><code>generativelanguage.googleapis.com</code></td></tr>
+  <tr><td>직접 고른 서버(OpenAI 호환)</td><td>사용자가 입력한 주소. 예: 내 네트워크의 모델 서버</td></tr>
 </table>
 
 <p>전송되는 내용은 기능에 따라 다릅니다.</p>
@@ -217,7 +247,9 @@ effective date.</p>
   <li><strong>분류</strong> — 분류 대상 노트의 본문과, 아카이브에서 이미 쓰인 태그 목록.</li>
   <li><strong>다듬기</strong> — 다듬기를 요청한 노트의 본문 전체.</li>
   <li><strong>대화</strong> — 사용자가 입력한 메시지와, 답변 과정에서 어시스턴트가 찾아본
-      노트의 내용. 어시스턴트는 아카이브를 읽기만 할 수 있고 수정하거나 삭제할 수 없습니다.</li>
+      노트의 내용. 지금 보고 있는 목록(현재 필터)의 노트만 읽을 수 있습니다. 요청하면 노트를
+      새로 만들거나 노트의 모드 · 태그 · 컬렉션을 바꿀 수 있지만, 본문을 고치거나 노트를 지울
+      수는 없습니다. 바뀐 것은 모두 에이전트 활동에 남고 되돌릴 수 있습니다.</li>
 </ul>
 <p>각 노트 상단의 기술 메타데이터(시각, 기기 이름, 스키마 필드)는 전송 전에 제거됩니다.</p>
 
@@ -229,12 +261,24 @@ effective date.</p>
   각 사의 개인정보처리방침을 확인하시기 바랍니다.</p>
 </div>
 
-<h3>2.2 링크 미리보기</h3>
+<h3>2.2 초대한 사람과의 공유</h3>
+<p>직접 공유하지 않으면 아무것도 공유되지 않습니다. 노트, 컬렉션, 걸러 둔 목록을 공유하면 그
+내용이 Apple CloudKit 공유를 통해 초대한 사람에게 전달되고 그 사람의 기기에서 앱으로 보입니다.
+초대받은 사람만 열 수 있고 읽기만 할 수 있습니다. 공유는 언제든 중단할 수 있습니다.</p>
+
+<h3>2.3 Mac 의 AI 도구</h3>
+<p><strong>기본값은 꺼짐이며 Mac 전용입니다.</strong> 내장 MCP 서버를 켜면 같은 Mac 에서
+실행하는 AI 도구가 접속할 수 있습니다. 그 Mac 안(<code>127.0.0.1</code>)에서, 사용자가 발급한
+토큰을 가진 도구만 접속됩니다. 연결된 도구는 현재 목록의 노트를 검색하고 읽을 수 있으며,
+챗과 마찬가지로 노트를 새로 만들거나 모드 · 태그 · 컬렉션을 바꿀 수 있습니다. 그 도구가 읽은
+내용을 어떻게 다루는지는 해당 도구와 그 제공자의 정책을 따릅니다.</p>
+
+<h3>2.4 링크 미리보기</h3>
 <p><strong>기본값은 꺼짐입니다.</strong> 켜면 노트에 적은 웹 링크의 제목과 미리보기
 이미지를 가져오며, 이를 위해 해당 웹사이트에 접속합니다. 사용자에 관한 다른 정보는
 전송되지 않습니다.</p>
 
-<h3>2.3 Apple 서비스</h3>
+<h3>2.5 Apple 서비스</h3>
 <p>iCloud Drive, CloudKit, iCloud 키체인은 Apple이 제공하며
 <a href="https://www.apple.com/legal/privacy/">Apple 개인정보처리방침</a>을 따릅니다.
 이 서비스들에 저장된 데이터는 사용자의 Apple 계정에 속합니다.</p>
@@ -254,6 +298,8 @@ effective date.</p>
   <li><strong>Siri · 단축어</strong> — 음성 명령으로 노트를 남기기 위해 사용합니다.</li>
   <li><strong>공유 확장</strong> — 웹페이지를 Rambledump로 공유하면 기기 안에서 페이지
       텍스트를 추출해 노트를 만듭니다.</li>
+  <li><strong>로컬 네트워크</strong> — 사용자가 설정한 AI 서버 주소가 로컬 네트워크에 있을 때
+      그곳에 접속하기 위해서만 사용합니다.</li>
 </ul>
 <p>위치, 마이크, 연락처, 캘린더, 건강 데이터는 <strong>사용하지 않습니다.</strong></p>
 
