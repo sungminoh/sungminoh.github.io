@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>QuickFill — Privacy Policy</title>
+<style>
+  :root{color-scheme:light dark;--fg:#111;--dim:#666;--rule:#e5e5e5;--bg:#fff;--accent:#111}
+  @media (prefers-color-scheme:dark){:root{--fg:#ececec;--dim:#9a9a9a;--rule:#2a2a2a;--bg:#131313;--accent:#ececec}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);
+       font-family:-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",sans-serif;
+       font-size:16px;line-height:1.65;-webkit-text-size-adjust:100%}
+  main{max-width:40rem;margin:0 auto;padding:3rem 1.25rem 5rem}
+  h1{font-size:1.6rem;line-height:1.25;margin:0 0 .4rem;letter-spacing:-.01em}
+  .meta{color:var(--dim);font-size:.85rem;margin:0 0 .5rem}
+  .langs{font-size:.85rem;margin:0 0 2.5rem}
+  .langs a{color:var(--dim)}
+  h2{font-size:1.05rem;margin:2.75rem 0 .75rem;letter-spacing:-.005em;
+     padding-top:1.5rem;border-top:1px solid var(--rule)}
+  h3{font-size:.95rem;margin:1.75rem 0 .5rem}
+  ul{padding-left:1.15rem;margin:.6rem 0}
+  li{margin:.4rem 0}
+  a{color:var(--accent)}
+  .lede{font-size:1.02rem}
+  .box{border:1px solid var(--rule);border-radius:12px;padding:1rem 1.15rem;margin:1.25rem 0}
+  .box p:first-child{margin-top:0}
+  .box p:last-child{margin-bottom:0}
+  table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.9rem;display:block;overflow-x:auto}
+  th,td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--rule);vertical-align:top}
+  th{font-weight:600;white-space:nowrap}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em}
+  footer{margin-top:3.5rem;padding-top:1.5rem;border-top:1px solid var(--rule);
+         color:var(--dim);font-size:.85rem}
+  hr.lang{margin:5rem 0 0;border:0;border-top:1px solid var(--rule)}
+</style>
+
+<main>
+
+<h1>QuickFill — Privacy Policy</h1>
+<p class="meta">Effective 22 November 2026 · Developer: Sungmin Oh</p>
+<p class="langs"><a href="#ko">한국어로 보기 ↓</a></p>
+
+<p class="lede"><strong>QuickFill does not collect your data.</strong> There is no account,
+no analytics, no tracking, no advertising, and no crash-reporting service. The developer
+runs no server. Speech is recognized on your device. Your dictations, clipboard items and
+settings stay on your device and, if iCloud sync is on, in your own iCloud account. Apart
+from your iCloud, text leaves your device only when you process it with an AI service you
+connected yourself.</p>
+
+<p>This policy covers QuickFill for iPhone and iPad (the app and its keyboard) and QuickFill
+for Mac.</p>
+
+<h2>1. Where your data lives</h2>
+<table>
+  <tr><th>What</th><th>Where</th></tr>
+  <tr><td>Dictation history (recognized and cleaned-up text, language, timings; on the Mac,
+          also the app you dictated into), saved clipboard items, snippets, vocabulary,
+          AI actions and their run history (input, output, prompt, model; on the Mac, also the
+          app it ran in), API connection details (name, address, model), settings</td>
+      <td>On your device: on iPhone and iPad in a storage area shared only by the QuickFill app
+          and its keyboard; on the Mac in <code>~/Library/Application Support/QuickFill</code>.
+          If iCloud sync is on, also in your own iCloud account (see 2.4).</td></tr>
+  <tr><td>Original audio of a dictation</td>
+      <td><strong>Not kept by default.</strong> Only if you turn on the option to keep original
+          audio is the recording saved on the device, for 7 days by default (adjustable from
+          1 to 90). Recordings are never synced and never included in backup files.</td></tr>
+  <tr><td>API keys</td>
+      <td>The Keychain, on this device only. They are never synced through iCloud and never
+          included in backup files.</td></tr>
+  <tr><td>Clipboard items the Mac collects automatically</td>
+      <td>On that Mac only (see 4.2).</td></tr>
+  <tr><td>Speech and language models</td>
+      <td>Downloaded to the device when you choose them (see 2.3).</td></tr>
+  <tr><td>Diagnostic records</td>
+      <td>A short record of states and outcomes (for example, whether the microphone started,
+          how model preparation went, and on the Mac the target app and text lengths), on the
+          device only. It never contains your text.</td></tr>
+</table>
+
+<h2>2. What leaves your device</h2>
+
+<h3>2.1 Speech recognition</h3>
+<p>Speech is recognized <strong>entirely on your device</strong> by the open-source model you
+download: Whisper (through <a href="https://github.com/argmaxinc/WhisperKit">WhisperKit</a>) or
+Parakeet (through <a href="https://github.com/FluidInference/FluidAudio">FluidAudio</a>).
+Audio is never sent anywhere.</p>
+<ul>
+  <li>On iPhone and iPad a keyboard cannot use the microphone, so the QuickFill app runs it in
+      its own background audio session. While that session is on, iOS shows the orange
+      microphone indicator, but audio is kept only from the moment you start recording until
+      you stop; everything else is discarded as it arrives.</li>
+  <li>After recognition the audio is discarded, unless you turned on keeping original audio
+      (see 1).</li>
+  <li>If recognition fails or returns nothing, that audio stays in memory (never written to
+      storage) so you can have it recognized again. It is dropped when recognition succeeds,
+      when you record again, when the microphone session ends, or when you erase all data. On
+      the Mac, a failed dictation's audio is kept in memory for 30 seconds so the hotkey can
+      retry it.</li>
+</ul>
+
+<h3>2.2 Text cleanup and AI actions</h3>
+<p>Cleanup of dictated text (off by default) and AI text actions run with the model you choose:</p>
+<ul>
+  <li><strong>Apple Intelligence</strong> — runs on your device (iOS 26 or macOS 26 and later,
+      on supported devices). Nothing leaves the device.</li>
+  <li><strong>On-device model</strong> — an open-source language model downloaded to your
+      device and run with MLX. Nothing leaves the device.</li>
+  <li><strong>Your own API connection</strong> — an OpenAI-compatible service you add with your
+      own API key (presets include OpenAI, Anthropic, Google Gemini, OpenRouter and Groq), or a
+      server on your local network such as Ollama or LM Studio. When you use one, the text being
+      processed and the instructions go <em>directly</em> from your device to the address you
+      entered. For cleanup, that is the recognized text, the cleanup instructions, your
+      vocabulary list (if including it is turned on) and your custom prompt if you wrote one.
+      For an AI action, it is the text you picked (the selection, the field's text, a clipboard
+      item, a dictation, a history entry or a snippet) and the action's prompt. Nothing passes
+      through any server of the developer. The provider handles that data under its own terms
+      and privacy policy.</li>
+</ul>
+<p>An action set to choose its model automatically uses Apple Intelligence when available, then
+an installed on-device model, and only then your first API connection. The data handling
+screen in QuickFill's settings shows where cleanup text is sent.</p>
+
+<h3>2.3 Model downloads</h3>
+<p>Models are downloaded from Hugging Face (<code>huggingface.co</code>) only when you choose
+one:</p>
+<ul>
+  <li>Speech models: <code>argmaxinc/whisperkit-coreml</code> (Whisper),
+      <code>FluidInference/parakeet-tdt-0.6b-v3-coreml</code> and
+      <code>FluidInference/parakeet-tdt-0.6b-v2-coreml</code> (Parakeet).</li>
+  <li>On-device language models: <code>mlx-community/Qwen3-0.6B-4bit</code>,
+      <code>mlx-community/Qwen3-1.7B-4bit</code>, <code>mlx-community/Qwen3-4B-4bit</code>,
+      <code>mlx-community/exaone-4.0-1.2b-4bit</code>,
+      <code>mlx-community/gemma-3-1b-it-qat-4bit</code>,
+      <code>mlx-community/Llama-3.2-3B-Instruct-4bit</code>.</li>
+</ul>
+<p>These are plain file downloads. They send no audio, no text and no account information;
+as with any download, Hugging Face's servers see the request itself, such as your IP
+address.</p>
+
+<h3>2.4 iCloud sync</h3>
+<p>Sync between your devices uses Apple's CloudKit, in the <strong>private database of your own
+iCloud account</strong>. It is on by default when you are signed in to iCloud, and you can turn
+it off on each device in QuickFill's settings, with a separate switch for the clipboard. The
+content of each item is stored in an end-to-end encrypted field; only its modification time, a
+deleted flag and a format version are stored beside it. The developer cannot access this
+data.</p>
+<ul>
+  <li><strong>Synced:</strong> dictation history (text only), saved clipboard items, snippets,
+      vocabulary, AI actions and their run history, API connection details without the key, and
+      shared settings such as the cleanup style and your custom prompt.</li>
+  <li><strong>Never synced:</strong> API keys, audio recordings, speech and language models,
+      clipboard items marked sensitive, clipboard items the Mac collected automatically (until
+      you save, pin or favorite one), and settings that belong to one device.</li>
+</ul>
+<p>Turning sync off keeps the copy in iCloud. To remove it, use the option in QuickFill's sync
+settings that deletes QuickFill's data (or only the clipboard) from iCloud.</p>
+
+<h3>2.5 Apple services</h3>
+<p>iCloud, Apple Intelligence and device backups are provided by Apple under
+<a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>. Data in your iCloud
+account belongs to your Apple Account and is not accessible to the developer. Like other app
+data, QuickFill's data on your device can be included in your device's own backup (iCloud
+Backup or a computer backup) if you use one; downloaded speech models are excluded.</p>
+
+<h2>3. The keyboard (iPhone and iPad)</h2>
+
+<h3>3.1 Why it asks for Full Access</h3>
+<p>iOS gives a keyboard without Full Access no storage shared with its app and no clipboard.
+QuickFill's keyboard needs Full Access to:</p>
+<ul>
+  <li>share a storage area with the QuickFill app, which is how it hands recording to the app's
+      microphone session and gets the result back, and how it shows your history, snippets and
+      saved clipboard items;</li>
+  <li>read and write the clipboard when you use clipboard features.</li>
+</ul>
+<p>The keyboard itself makes no network connections.</p>
+
+<h3>3.2 What the keyboard reads</h3>
+<ul>
+  <li><strong>Keystrokes are not collected.</strong> What you type goes into the text field and
+      is not recorded, stored or sent.</li>
+  <li>To compose Korean syllables, the keyboard looks at the text just before the cursor, on the
+      device only.</li>
+  <li>The selected text, or the text around the cursor that the app you are typing in makes
+      available, is read only while the AI tab is open, to show it as a preview, and is passed
+      to the QuickFill app only when you tap an action.</li>
+  <li>The clipboard is read only when you open the clipboard panel (to show what is on it; a
+      password manager's item is masked) or choose the clipboard as an AI action's input. It is
+      saved to QuickFill only when you tap save.</li>
+</ul>
+
+<h2>4. The Mac app</h2>
+
+<h3>4.1 Accessibility and pasting</h3>
+<p>When you press a QuickFill hotkey or open its panel, the Mac app uses Accessibility to find
+the focused text field and the caret (to place the live preview there), to read the selection
+or the field's text as an AI action's input, and to put the result back. Where Accessibility
+cannot read a selection, it sends the app ⌘C to copy it. Text is inserted by placing it on the
+pasteboard briefly, pressing ⌘V, and then restoring what was there; a password on the
+pasteboard (marked concealed) is never saved or put back.</p>
+
+<h3>4.2 Clipboard collection</h3>
+<p>The Mac app keeps a history of plain text you copy. These items stay <strong>on that Mac
+only</strong>, for 7 days and up to 500 items by default, and are synced only once you save, pin
+or favorite one. It never collects:</p>
+<ul>
+  <li>items marked concealed (passwords from password managers), transient or auto-generated;</li>
+  <li>QuickFill's own pastes;</li>
+  <li>text larger than 1 MB;</li>
+  <li>copies from apps you exclude in settings.</li>
+</ul>
+<p>On macOS 15.4 and later you decide in System Settings › Privacy &amp; Security whether
+QuickFill may read the pasteboard. If you set it to ask or deny, QuickFill does not read the
+pasteboard on its own, so nothing is collected.</p>
+
+<h3>4.3 Which app you were using</h3>
+<p>The Mac app saves the identifier of the app you were in (for example
+<code>com.apple.Notes</code>) with each dictation and AI action run, so the history can show
+where it was used. With sync on, these records reach your other devices with the rest of your
+history. QuickFill for iPhone and iPad does not record which app you were typing in.</p>
+
+<h2>5. Live Activity</h2>
+<p>While the microphone session is on, iPhone shows a Live Activity in the Dynamic Island and on
+the Lock Screen with the session's state (ready, recording or transcribing) and when it ends.
+The app updates it on the device. It contains no text and uses no push server.</p>
+
+<h2>6. What the developer receives</h2>
+<p><strong>Nothing.</strong> There is no backend, no telemetry, no analytics SDK, and no
+third-party tracking, advertising or crash-reporting library in either app. The third-party
+code in the apps is open-source libraries that run on your device (WhisperKit, FluidAudio, MLX
+Swift, Swift Transformers). Diagnostic records stay on your device.</p>
+<p>If you email support, the developer sees only what you choose to include.</p>
+
+<h2>7. Device permissions</h2>
+<ul>
+  <li><strong>Microphone</strong> — for dictation. On iPhone and iPad it stays on for the
+      microphone session (10 minutes by default; you can end it sooner), with audio kept only
+      while you record. On the Mac, only while you dictate.</li>
+  <li><strong>Local network</strong> (iPhone and iPad) — only to reach an AI server you added on
+      your local network, such as Ollama.</li>
+  <li><strong>Accessibility</strong> (Mac) — to find the caret, read the selection or field
+      text when you ask, and paste (see 4.1).</li>
+  <li><strong>Pasteboard access</strong> (Mac, macOS 15.4 and later) — for clipboard collection,
+      restoring the pasteboard after a paste, and the clipboard as an AI action's input.</li>
+</ul>
+<p>QuickFill does <strong>not</strong> use location, contacts, photos, calendars, or health
+data, and does not track you across apps or websites.</p>
+
+<h2>8. Keeping and deleting your data</h2>
+
+<h3>8.1 How long things are kept (defaults)</h3>
+<ul>
+  <li><strong>Dictation history</strong> — 90 days (choose from 1 day to forever), or turn saving
+      off. Pinned and favorite entries are kept.</li>
+  <li><strong>Original audio</strong> — off; when on, 7 days (1 to 90). You can delete all
+      recordings at once in settings.</li>
+  <li><strong>Saved clipboard items</strong> — 30 days and 200 items; pinned and favorites are
+      kept. Items a password manager marks as sensitive are deleted after 1 hour (adjustable up
+      to 24) even if pinned, and are never synced or included in backup files.</li>
+  <li><strong>AI action history</strong> — 90 days and at most 500 runs; favorites are kept, and
+      saving can be turned off. Runs on a password manager's item are never saved.</li>
+  <li><strong>Clipboard items the Mac collected</strong> — 7 days and 500 items.</li>
+</ul>
+
+<h3>8.2 Deleting</h3>
+<ul>
+  <li><strong>An item</strong> — deleting it (or clearing all dictation history) removes it from
+      this device and, through iCloud, from your other devices.</li>
+  <li><strong>Everything on this device</strong> — "erase all data" in settings removes this
+      device's vocabulary, history and recordings, clipboard items, snippets, AI actions and
+      their history, API connections and keys, and settings (on iPhone and iPad, also the
+      diagnostic records). Data in iCloud and on your other devices stays.</li>
+  <li><strong>Your iCloud copy</strong> — use the option in QuickFill's sync settings to delete
+      QuickFill's data from iCloud. Your other devices stop syncing until you turn sync on
+      again.</li>
+  <li><strong>Models</strong> — can be removed in the speech model and language model lists.</li>
+  <li><strong>The app</strong> — deleting it removes its data from the device. Its copy in iCloud
+      stays until you delete it as above.</li>
+</ul>
+
+<h3>8.3 Backup files</h3>
+<p>You can export a backup file and save it wherever you choose. It contains settings,
+vocabulary, snippets, clipboard items (without sensitive ones), dictation history (without
+audio), API connection details (without keys), AI actions and their history. It is a plain,
+unencrypted JSON file, so keep it somewhere safe. It is not sent anywhere unless you send
+it.</p>
+
+<h2>9. Children</h2>
+<p>QuickFill is not directed to children and collects no data from anyone.</p>
+
+<h2>10. Changes</h2>
+<p>If this policy changes, the revised version will be posted at this address with a new
+effective date.</p>
+
+<h2>11. Contact</h2>
+<p><a href="mailto:smoh2044@gmail.com">smoh2044@gmail.com</a></p>
+
+
+<hr class="lang">
+
+<h1 id="ko" style="margin-top:3rem">QuickFill — 개인정보처리방침</h1>
+<p class="meta">시행일 2026년 11월 22일 · 개발자: 오성민</p>
+
+<p class="lede"><strong>QuickFill은 사용자의 데이터를 수집하지 않습니다.</strong> 계정도,
+분석 도구도, 추적도, 광고도, 크래시 리포팅 서비스도 없습니다. 개발자는 서버를 운영하지
+않습니다. 음성은 기기 안에서 인식됩니다. 받아쓴 내용, 클립보드 항목, 설정은 기기와,
+iCloud 동기화를 켰다면 사용자 본인의 iCloud 계정에만 저장됩니다. iCloud를 제외하면, 텍스트는
+사용자가 직접 연결한 AI 서비스로 처리할 때만 기기 밖으로 나갑니다.</p>
+
+<p>이 방침은 iPhone·iPad용 QuickFill(앱과 키보드)과 Mac용 QuickFill에 적용됩니다.</p>
+
+<h2>1. 데이터가 저장되는 곳</h2>
+<table>
+  <tr><th>무엇</th><th>어디</th></tr>
+  <tr><td>음성 입력 기록(인식한 텍스트와 정리된 텍스트, 언어, 소요 시간. Mac에서는 받아쓴 앱도
+          포함), 저장한 클립보드 항목, 스니펫, 단어장, AI 액션과 실행 기록(입력, 결과, 프롬프트,
+          모델. Mac에서는 실행한 앱도 포함), API 연결 정보(이름, 주소, 모델), 설정</td>
+      <td>기기. iPhone·iPad에서는 QuickFill 앱과 키보드만 함께 쓰는 저장 공간, Mac에서는
+          <code>~/Library/Application Support/QuickFill</code>. iCloud 동기화를 켰다면 사용자
+          본인의 iCloud 계정에도 저장됩니다(2.4 참고).</td></tr>
+  <tr><td>받아쓰기 원본 오디오</td>
+      <td><strong>기본적으로 저장하지 않습니다.</strong> ‘원본 오디오 보관’을 켠 경우에만 기기에
+          저장되며, 기본 7일(1–90일 사이로 조정) 동안 보관됩니다. 녹음 파일은 동기화되지 않고
+          백업 파일에도 포함되지 않습니다.</td></tr>
+  <tr><td>API 키</td>
+      <td>이 기기의 키체인에만 저장됩니다. iCloud로 동기화되지 않고 백업 파일에도 포함되지
+          않습니다.</td></tr>
+  <tr><td>Mac이 자동으로 모은 클립보드 항목</td>
+      <td>그 Mac에만 있습니다(4.2 참고).</td></tr>
+  <tr><td>음성 인식 모델과 언어 모델</td>
+      <td>사용자가 고를 때 기기에 내려받습니다(2.3 참고).</td></tr>
+  <tr><td>진단 기록</td>
+      <td>상태와 결과에 대한 짧은 기록(예: 마이크가 켜졌는지, 모델 준비 과정, Mac에서는 대상
+          앱과 텍스트 길이)이 기기에만 남습니다. 사용자의 텍스트는 담기지 않습니다.</td></tr>
+</table>
+
+<h2>2. 기기 밖으로 나가는 것</h2>
+
+<h3>2.1 음성 인식</h3>
+<p>음성은 사용자가 내려받은 오픈소스 모델로 <strong>전적으로 기기 안에서</strong>
+인식됩니다. Whisper(<a href="https://github.com/argmaxinc/WhisperKit">WhisperKit</a> 사용) 또는
+Parakeet(<a href="https://github.com/FluidInference/FluidAudio">FluidAudio</a> 사용)입니다.
+음성은 어디로도 전송되지 않습니다.</p>
+<ul>
+  <li>iPhone·iPad에서 키보드는 마이크를 쓸 수 없기 때문에 QuickFill 앱이 자체 백그라운드
+      오디오 세션에서 마이크를 켭니다. 세션이 켜져 있는 동안 iOS는 주황색 마이크 표시를
+      보여 주지만, 오디오는 녹음을 시작한 순간부터 멈출 때까지만 보관되고 그 밖의 소리는
+      들어오는 즉시 버려집니다.</li>
+  <li>인식이 끝나면 오디오는 버려집니다. ‘원본 오디오 보관’을 켠 경우는 예외입니다(1 참고).</li>
+  <li>인식에 실패하거나 결과가 비어 있으면, 다시 인식할 수 있도록 그 오디오를 메모리에만
+      보관하고 저장 공간에는 쓰지 않습니다. 인식에 성공하거나, 다시 녹음하거나, 마이크
+      세션이 끝나거나, 모든 데이터를 삭제하면 사라집니다. Mac에서는 실패한 받아쓰기의
+      오디오를 단축키로 다시 시도할 수 있도록 30초 동안 메모리에 보관합니다.</li>
+</ul>
+
+<h3>2.2 텍스트 후처리와 AI 액션</h3>
+<p>받아쓴 텍스트의 후처리(기본값은 꺼짐)와 AI 텍스트 액션은 사용자가 고른 모델로 실행됩니다.</p>
+<ul>
+  <li><strong>Apple Intelligence</strong> — 기기 안에서 실행됩니다(iOS 26·macOS 26 이상, 지원
+      기기). 아무것도 기기 밖으로 나가지 않습니다.</li>
+  <li><strong>기기 내 모델</strong> — 기기에 내려받아 MLX로 실행하는 오픈소스 언어 모델입니다.
+      아무것도 기기 밖으로 나가지 않습니다.</li>
+  <li><strong>사용자의 API 연결</strong> — 사용자가 자신의 API 키로 추가한 OpenAI 호환
+      서비스(OpenAI, Anthropic, Google Gemini, OpenRouter, Groq 프리셋 제공)나, Ollama·LM
+      Studio처럼 로컬 네트워크에 있는 서버입니다. 이 연결을 쓰면 처리할 텍스트와 지시문이
+      기기에서 사용자가 입력한 주소로 <em>직접</em> 전송됩니다. 후처리라면 인식한 텍스트,
+      후처리 지시문, 단어장 목록(포함하도록 켠 경우), 직접 쓴 프롬프트(있는 경우)이고, AI
+      액션이라면 사용자가 고른 텍스트(선택한 글, 입력란 내용, 클립보드 항목, 받아쓴 결과,
+      기록, 스니펫)와 액션 프롬프트입니다. 개발자의 서버를 거치지 않습니다. 전송된 데이터는
+      해당 서비스의 약관과 개인정보처리방침에 따라 처리됩니다.</li>
+</ul>
+<p>모델을 자동으로 고르는 액션은 Apple Intelligence를 쓸 수 있으면 그것을, 다음으로 설치된
+기기 내 모델을, 그다음에야 첫 번째 API 연결을 사용합니다. 후처리 텍스트가 어디로 가는지는
+설정 › 개인정보 › 데이터 처리 방식에서 확인할 수 있습니다.</p>
+
+<h3>2.3 모델 다운로드</h3>
+<p>모델은 사용자가 고를 때만 Hugging Face(<code>huggingface.co</code>)에서 내려받습니다.</p>
+<ul>
+  <li>음성 인식 모델: <code>argmaxinc/whisperkit-coreml</code>(Whisper),
+      <code>FluidInference/parakeet-tdt-0.6b-v3-coreml</code>,
+      <code>FluidInference/parakeet-tdt-0.6b-v2-coreml</code>(Parakeet).</li>
+  <li>기기 내 언어 모델: <code>mlx-community/Qwen3-0.6B-4bit</code>,
+      <code>mlx-community/Qwen3-1.7B-4bit</code>, <code>mlx-community/Qwen3-4B-4bit</code>,
+      <code>mlx-community/exaone-4.0-1.2b-4bit</code>,
+      <code>mlx-community/gemma-3-1b-it-qat-4bit</code>,
+      <code>mlx-community/Llama-3.2-3B-Instruct-4bit</code>.</li>
+</ul>
+<p>이는 일반 파일 다운로드이며 음성, 텍스트, 계정 정보를 보내지 않습니다. 여느 다운로드와
+마찬가지로 Hugging Face 서버는 요청 자체(예: IP 주소)를 보게 됩니다.</p>
+
+<h3>2.4 iCloud 동기화</h3>
+<p>기기 간 동기화는 Apple의 CloudKit을 통해 <strong>사용자 본인 iCloud 계정의 비공개
+데이터베이스</strong>에서 이루어집니다. iCloud에 로그인돼 있으면 기본으로 켜져 있으며, 기기마다
+QuickFill 설정에서 끌 수 있고 클립보드는 따로 끌 수 있습니다. 각 항목의 내용은 종단간
+암호화된 필드에 저장되며, 그 옆에는 수정 시각, 삭제 여부, 형식 버전만 저장됩니다. 개발자는
+이 데이터에 접근할 수 없습니다.</p>
+<ul>
+  <li><strong>동기화되는 것:</strong> 음성 입력 기록(텍스트만), 저장한 클립보드 항목, 스니펫,
+      단어장, AI 액션과 실행 기록, API 연결 정보(키 제외), 후처리 스타일과 직접 쓴 프롬프트 같은
+      공통 설정.</li>
+  <li><strong>동기화되지 않는 것:</strong> API 키, 녹음 파일, 음성 인식·언어 모델, 민감한
+      항목으로 표시된 클립보드 항목, Mac이 자동으로 모은 클립보드 항목(저장·고정·즐겨찾기
+      하기 전까지), 기기별 설정.</li>
+</ul>
+<p>동기화를 꺼도 iCloud의 사본은 남습니다. 지우려면 QuickFill 동기화 설정에서 iCloud의
+QuickFill 데이터(또는 클립보드만)를 삭제하세요.</p>
+
+<h3>2.5 Apple 서비스</h3>
+<p>iCloud, Apple Intelligence, 기기 백업은 Apple이 제공하며
+<a href="https://www.apple.com/legal/privacy/">Apple 개인정보처리방침</a>을 따릅니다. iCloud
+계정의 데이터는 사용자의 Apple 계정에 속하며 개발자는 접근할 수 없습니다. 다른 앱 데이터처럼
+기기의 QuickFill 데이터도 사용자가 쓰는 기기 백업(iCloud 백업이나 컴퓨터 백업)에 포함될 수
+있습니다. 내려받은 음성 인식 모델은 제외됩니다.</p>
+
+<h2>3. 키보드 (iPhone·iPad)</h2>
+
+<h3>3.1 전체 접근 허용이 필요한 이유</h3>
+<p>iOS는 전체 접근이 없는 키보드에 앱과 함께 쓰는 저장 공간도, 클립보드도 허용하지 않습니다.
+QuickFill 키보드는 다음을 위해 전체 접근이 필요합니다.</p>
+<ul>
+  <li>QuickFill 앱과 저장 공간을 함께 쓰기 위해. 이 공간을 통해 녹음을 앱의 마이크 세션에
+      넘기고 결과를 돌려받으며, 기록·스니펫·저장한 클립보드 항목을 보여 줍니다.</li>
+  <li>클립보드 기능을 쓸 때 클립보드를 읽고 쓰기 위해.</li>
+</ul>
+<p>키보드 자체는 네트워크에 연결하지 않습니다.</p>
+
+<h3>3.2 키보드가 읽는 것</h3>
+<ul>
+  <li><strong>키 입력 내용은 수집하지 않습니다.</strong> 입력한 글자는 입력란에 들어갈 뿐
+      기록·저장·전송되지 않습니다.</li>
+  <li>한글 음절을 조합하기 위해 커서 바로 앞의 텍스트를 기기 안에서만 확인합니다.</li>
+  <li>선택한 텍스트나, 입력 중인 앱이 제공하는 커서 주변 텍스트는 AI 탭이 열려 있을 때만
+      미리 보기로 읽고, 액션을 누를 때만 QuickFill 앱으로 넘깁니다.</li>
+  <li>클립보드는 클립보드 패널을 열 때(현재 내용을 보여 주기 위해. 비밀번호 관리자의 항목은
+      가려서 표시)나 AI 액션의 입력으로 클립보드를 고를 때만 읽습니다. 저장 버튼을 누를 때만
+      QuickFill에 저장됩니다.</li>
+</ul>
+
+<h2>4. Mac 앱</h2>
+
+<h3>4.1 손쉬운 사용과 붙여넣기</h3>
+<p>QuickFill 단축키를 누르거나 패널을 열면, Mac 앱은 손쉬운 사용(Accessibility)으로 포커스된
+입력란과 커서 위치를 찾고(실시간 미리 보기를 그곳에 띄우기 위해), AI 액션의 입력으로 선택한
+글이나 입력란 내용을 읽고, 결과를 다시 넣습니다. 손쉬운 사용으로 선택한 글을 읽을 수 없는
+앱에는 ⌘C를 보내 복사합니다. 텍스트는 대지(pasteboard)에 잠시 올린 뒤 ⌘V로 붙여 넣고, 원래
+있던 내용을 되돌려 놓는 방식으로 입력됩니다. 대지에 있던 비밀번호(숨김 표시된 항목)는
+보관하거나 되돌려 놓지 않습니다.</p>
+
+<h3>4.2 클립보드 수집</h3>
+<p>Mac 앱은 사용자가 복사한 일반 텍스트를 기록으로 모읍니다. 이 항목은 <strong>그 Mac에만</strong>
+남으며, 기본 7일·최대 500개까지 보관되고, 저장·고정·즐겨찾기 해야 비로소 동기화됩니다.
+다음은 모으지 않습니다.</p>
+<ul>
+  <li>숨김(비밀번호 관리자의 비밀번호), 임시, 자동 생성으로 표시된 항목</li>
+  <li>QuickFill이 직접 붙여 넣은 내용</li>
+  <li>1MB보다 큰 텍스트</li>
+  <li>설정에서 제외한 앱에서 복사한 내용</li>
+</ul>
+<p>macOS 15.4 이상에서는 QuickFill이 대지를 읽을 수 있는지 시스템 설정 › 개인정보 보호 및
+보안에서 정합니다. 묻기나 거부로 두면 QuickFill은 스스로 대지를 읽지 않으므로 아무것도 모으지
+않습니다.</p>
+
+<h3>4.3 사용 중이던 앱</h3>
+<p>Mac 앱은 받아쓰기와 AI 액션 실행마다 그때 쓰던 앱의 식별자(예: <code>com.apple.Notes</code>)를
+함께 저장해, 기록에서 어디서 썼는지 보여 줍니다. 동기화를 켰다면 이 기록은 다른 기록과 함께
+다른 기기로 전달됩니다. iPhone·iPad용 QuickFill은 입력 중이던 앱을 기록하지 않습니다.</p>
+
+<h2>5. 실시간 현황(Live Activity)</h2>
+<p>마이크 세션이 켜져 있는 동안 iPhone은 Dynamic Island와 잠금 화면에 세션 상태(준비, 녹음 중,
+인식 중)와 종료 시각을 보여 주는 실시간 현황을 표시합니다. 앱이 기기 안에서 갱신하며, 텍스트를
+담지 않고 푸시 서버를 쓰지 않습니다.</p>
+
+<h2>6. 개발자가 받는 것</h2>
+<p><strong>없습니다.</strong> 백엔드도, 텔레메트리도, 분석 SDK도, 서드파티 추적·광고·크래시
+리포팅 라이브러리도 두 앱 모두에 없습니다. 앱에 포함된 서드파티 코드는 기기 안에서 실행되는
+오픈소스 라이브러리(WhisperKit, FluidAudio, MLX Swift, Swift Transformers)입니다. 진단 기록은
+기기에만 남습니다.</p>
+<p>문의 메일을 보내면 개발자는 그 메일에 직접 담은 내용만 보게 됩니다.</p>
+
+<h2>7. 기기 권한</h2>
+<ul>
+  <li><strong>마이크</strong> — 받아쓰기에 사용합니다. iPhone·iPad에서는 마이크 세션 동안(기본
+      10분, 더 일찍 끌 수 있음) 켜져 있으며, 오디오는 녹음하는 동안만 보관합니다. Mac에서는
+      받아쓰는 동안에만 켜집니다.</li>
+  <li><strong>로컬 네트워크</strong>(iPhone·iPad) — 로컬 네트워크에 추가한 AI 서버(예: Ollama)에
+      연결할 때만 사용합니다.</li>
+  <li><strong>손쉬운 사용</strong>(Mac) — 커서 위치를 찾고, 요청할 때 선택한 글이나 입력란 내용을
+      읽고, 붙여 넣기 위해 사용합니다(4.1 참고).</li>
+  <li><strong>대지 접근</strong>(Mac, macOS 15.4 이상) — 클립보드 수집, 붙여넣기 후 대지 복원,
+      AI 액션의 클립보드 입력에 사용합니다.</li>
+</ul>
+<p>위치, 연락처, 사진, 캘린더, 건강 데이터는 <strong>사용하지 않으며</strong>, 다른 앱이나
+웹사이트에 걸쳐 사용자를 추적하지 않습니다.</p>
+
+<h2>8. 데이터 보관과 삭제</h2>
+
+<h3>8.1 보관 기간 (기본값)</h3>
+<ul>
+  <li><strong>음성 입력 기록</strong> — 90일(1일부터 계속 보관까지 선택), 또는 저장을 끌 수
+      있습니다. 고정·즐겨찾기 항목은 남습니다.</li>
+  <li><strong>원본 오디오</strong> — 꺼짐. 켜면 7일(1–90일). 설정에서 한 번에 모두 지울 수
+      있습니다.</li>
+  <li><strong>저장한 클립보드 항목</strong> — 30일, 200개. 고정·즐겨찾기 항목은 남습니다.
+      비밀번호 관리자가 민감하다고 표시한 항목은 고정해도 1시간(최대 24시간까지 조정) 뒤
+      삭제되며, 동기화되거나 백업 파일에 포함되지 않습니다.</li>
+  <li><strong>AI 액션 실행 기록</strong> — 90일, 최대 500개. 즐겨찾기는 남으며, 저장을 끌 수
+      있습니다. 비밀번호 관리자 항목으로 실행한 기록은 저장하지 않습니다.</li>
+  <li><strong>Mac이 모은 클립보드 항목</strong> — 7일, 500개.</li>
+</ul>
+
+<h3>8.2 삭제</h3>
+<ul>
+  <li><strong>항목</strong> — 삭제하면(또는 음성 입력 기록 전체 삭제) 이 기기와, iCloud를 통해
+      다른 기기에서도 사라집니다.</li>
+  <li><strong>이 기기의 전체 데이터</strong> — 설정의 ‘모든 데이터 삭제’는 이 기기의 단어장,
+      기록과 녹음, 클립보드, 스니펫, AI 액션과 실행 기록, LLM 연결과 API 키, 설정(iPhone·iPad에서는
+      진단 기록도)을 지웁니다. iCloud와 다른 기기의 데이터는 그대로 남습니다.</li>
+  <li><strong>iCloud 사본</strong> — QuickFill 동기화 설정에서 iCloud의 QuickFill 데이터를
+      삭제하세요. 다른 기기는 동기화를 다시 켤 때까지 동기화를 멈춥니다.</li>
+  <li><strong>모델</strong> — 음성 인식 모델과 언어 모델 목록에서 지울 수 있습니다.</li>
+  <li><strong>앱</strong> — 앱을 삭제하면 기기의 데이터가 사라집니다. iCloud 사본은 위 방법으로
+      지울 때까지 남습니다.</li>
+</ul>
+
+<h3>8.3 백업 파일</h3>
+<p>백업 파일을 만들어 원하는 곳에 저장할 수 있습니다. 설정, 단어장, 스니펫, 클립보드(민감 항목
+제외), 음성 입력 기록(오디오 제외), API 연결 정보(키 제외), AI 액션과 실행 기록이 들어
+있습니다. 암호화되지 않은 일반 JSON 파일이므로 안전한 곳에 보관하세요. 사용자가 보내지 않는
+한 어디로도 전송되지 않습니다.</p>
+
+<h2>9. 아동</h2>
+<p>QuickFill은 아동을 대상으로 하지 않으며, 누구로부터도 데이터를 수집하지 않습니다.</p>
+
+<h2>10. 변경</h2>
+<p>이 방침이 변경되면 새 시행일과 함께 이 주소에 개정판을 게시합니다.</p>
+
+<h2>11. 문의</h2>
+<p><a href="mailto:smoh2044@gmail.com">smoh2044@gmail.com</a></p>
+
+<footer>
+  QuickFill · <a href="../support/">Support</a> · <a href="https://sungminoh.github.io/">sungminoh.github.io</a>
+</footer>
+
+</main>
+</html>
