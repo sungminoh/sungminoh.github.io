@@ -38,14 +38,14 @@
 <main>
 
 <h1>PageGenie — Privacy Policy</h1>
-<p class="meta">Effective 20 November 2026 · Chrome extension · Developer: Sungmin Oh</p>
+<p class="meta">Effective 27 November 2026 · Chrome extension · Developer: Sungmin Oh</p>
 <p class="langs"><a href="#ko">한국어로 보기 ↓</a></p>
 
 <p class="lede"><strong>PageGenie does not collect your data.</strong> There is no PageGenie
 account, no server, no analytics, no tracking and no advertising. What PageGenie keeps stays
 in your browser. It sends data only to the AI service <em>you</em> set up, to the sites of
-pictures you pick, and, if you connect it, to <em>your own</em> Google Drive. The developer
-receives none of it.</p>
+pictures you pick, if you connect it to <em>your own</em> Google Drive, and, if you switch on
+local agent tools, to a program you run on your computer. The developer receives none of it.</p>
 
 <h2>1. Where your data lives</h2>
 <table>
@@ -101,7 +101,9 @@ developer:</p>
 <ul>
   <li><strong>A question in the side panel</strong>: your question and the earlier turns of
       the conversation; the page's title and address; what you picked on the page, or the
-      page's text if you picked nothing; pictures in what you picked; library items you
+      page's text if you picked nothing, frames other sites put in the page included; what is
+      typed or chosen in the fields of what goes, never a password, a one-time code or a card's
+      number; pictures in what you picked; library items you
       attach; and your profile, if it is on. The side panel shows what goes before you
       send.</li>
   <li><strong>The in-page bubble and card</strong>: the text or element you selected, and
@@ -170,6 +172,24 @@ the developer.</p>
 Sync when you have it on, under
 <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</p>
 
+<h3>2.5 Local agent tools, if you switch them on</h3>
+<p>Off until you switch them on in Settings › Advanced. They let a program you run on this
+computer, such as Claude Code, read and operate your tabs through PageGenie, once you add
+PageGenie's MCP server (<code>pagegenie-agent</code>) to it: the program starts that server on
+your computer, and PageGenie connects to it there (127.0.0.1).</p>
+<ul>
+  <li>What the program asks for goes to it, on your computer, through that server: the titles
+      and addresses of your open tabs; the text of a page it reads, with what is typed or chosen
+      in its fields, never a password, a one-time code or a card's number; and screenshots of a
+      tab, with password, code and card fields drawn as dots.</li>
+  <li>The program may send that on to the AI service it uses, under that service's terms and
+      its own. PageGenie does not control what it does with it.</li>
+  <li>It can read and act on your open tabs, except incognito tabs, browser pages and the
+      Chrome Web Store, and it never types into password, one-time code or card fields.</li>
+  <li>Nothing goes to the developer. PageGenie connects only to a server on this computer, and
+      the server takes only PageGenie: no web page can connect to it.</li>
+</ul>
+
 <h2>3. What the developer receives</h2>
 <p><strong>Nothing.</strong> There is no backend server, no telemetry, no analytics and no
 third-party tracking or crash-reporting code in the extension. Diagnostic messages go only
@@ -220,7 +240,8 @@ you the features you use.</p>
 Questions asked there still go to your AI service. Conversations holding incognito data are
 never uploaded to Drive, never indexed and never used for your profile, and they are deleted
 once no incognito window is left. Captures cannot be saved to PageGenie from an incognito
-window, and a capture you ask about there is deleted once no incognito window is left.</p>
+window, and a capture you ask about there is deleted once no incognito window is left. Local
+agent tools never act on incognito tabs.</p>
 
 <h2>6. Your controls and deleting your data</h2>
 <ul>
@@ -237,6 +258,9 @@ window, and a capture you ask about there is deleted once no incognito window is
       conversations and parked groups from it. You can also delete the <em>PageGenie</em>
       folder in Drive yourself. There you can also export conversations and parked groups
       to a folder on your computer, and import them from one; nothing else is sent.</li>
+  <li><strong>Settings › Advanced</strong>: switch off local agent tools. Removing PageGenie's
+      server from your agent (<code>claude mcp remove pagegenie</code> in Claude Code) stops it
+      being started.</li>
   <li><strong>Uninstalling</strong> removes everything PageGenie stored in this browser.
       Files in your Drive and bookmarks in Chrome stay until you delete them, because they
       are yours.</li>
@@ -256,13 +280,13 @@ effective date.</p>
 <hr class="lang">
 
 <h1 id="ko" style="margin-top:3rem">PageGenie — 개인정보처리방침</h1>
-<p class="meta">시행일 2026년 11월 20일 · Chrome 확장 프로그램 · 개발자: 오성민</p>
+<p class="meta">시행일 2026년 11월 27일 · Chrome 확장 프로그램 · 개발자: 오성민</p>
 
 <p class="lede"><strong>PageGenie는 사용자의 데이터를 수집하지 않습니다.</strong> PageGenie
 계정도, 서버도, 분석 도구도, 추적도, 광고도 없습니다. PageGenie가 보관하는 내용은 브라우저에
 남습니다. 데이터는 <em>사용자가</em> 설정한 AI 서비스, 사용자가 고른 그림이 있는 사이트,
-그리고 연결한 경우 <em>사용자 본인의</em> Google Drive로만 갑니다. 개발자는 아무것도 받지
-않습니다.</p>
+연결한 경우 <em>사용자 본인의</em> Google Drive, 그리고 로컬 에이전트 도구를 켠 경우 사용자가
+이 컴퓨터에서 실행한 프로그램으로만 갑니다. 개발자는 아무것도 받지 않습니다.</p>
 
 <h2>1. 데이터가 저장되는 곳</h2>
 <table>
@@ -313,7 +337,9 @@ Chrome의 방문 기록을 읽으며, 이 기능은 끌 수 있습니다.</p>
 <p>전송되는 내용은 무엇을 하느냐에 따라 다릅니다.</p>
 <ul>
   <li><strong>사이드 패널에서 질문</strong>: 질문과 그 대화의 이전 내용, 페이지 제목과 주소,
-      페이지에서 고른 부분(고르지 않았으면 페이지 텍스트), 고른 부분에 있는 그림, 첨부한
+      페이지에서 고른 부분(고르지 않았으면 다른 사이트가 페이지에 넣은 프레임까지 포함한 페이지
+      텍스트), 그 안의 입력칸에 입력하거나 고른 값(비밀번호, 일회용 코드, 카드 번호는 보내지
+      않음), 고른 부분에 있는 그림, 첨부한
       라이브러리 항목, 그리고 켜 둔 경우 프로필. 보내기 전에 사이드 패널에서 무엇이 가는지
       보여줍니다.</li>
   <li><strong>페이지 안의 버블과 카드</strong>: 선택한 텍스트나 요소, 누른 작업의 지시문.</li>
@@ -370,6 +396,23 @@ Chrome의 방문 기록을 읽으며, 이 기능은 끌 수 있습니다.</p>
 <a href="https://policies.google.com/privacy">Google 개인정보처리방침</a>에 따라 Chrome
 동기화로 전달됩니다.</p>
 
+<h3>2.5 로컬 에이전트 도구(켠 경우)</h3>
+<p>설정 › 고급에서 켜기 전까지 꺼져 있습니다. Claude Code처럼 이 컴퓨터에서 실행한 프로그램에
+PageGenie의 MCP 서버(<code>pagegenie-agent</code>)를 추가하면, 그 프로그램이 PageGenie로 탭을
+읽고 조작할 수 있습니다. 서버는 그 프로그램이 이 컴퓨터에서 실행하고, PageGenie는 이 컴퓨터
+안(127.0.0.1)에서 그 서버에 연결합니다.</p>
+<ul>
+  <li>그 프로그램이 요청한 것은 그 서버를 거쳐 이 컴퓨터 안의 그 프로그램으로 갑니다. 열린 탭의
+      제목과 주소, 읽은 페이지의 텍스트(입력칸에 입력하거나 고른 값 포함, 비밀번호·일회용 코드·카드
+      번호는 제외), 탭의 스크린샷(비밀번호·코드·카드 입력칸은 점으로 표시)입니다.</li>
+  <li>그 프로그램은 이를 자신이 쓰는 AI 서비스로 보낼 수 있으며, 이는 그 서비스와 프로그램의
+      약관을 따릅니다. PageGenie는 그 프로그램이 이를 어떻게 쓰는지 통제하지 않습니다.</li>
+  <li>시크릿 탭, 브라우저 페이지, Chrome 웹 스토어를 제외한 열린 탭을 읽고 조작할 수 있으며,
+      비밀번호·일회용 코드·카드 입력칸에는 입력하지 않습니다.</li>
+  <li>개발자에게는 아무것도 가지 않습니다. PageGenie는 이 컴퓨터 안의 서버에만 연결하고, 서버는
+      PageGenie만 받아들이므로 웹페이지는 접속할 수 없습니다.</li>
+</ul>
+
 <h2>3. 개발자가 받는 것</h2>
 <p><strong>없습니다.</strong> 백엔드 서버도, 텔레메트리도, 분석 도구도, 서드파티 추적·크래시
 리포팅 코드도 확장 프로그램에 없습니다. 진단 메시지는 브라우저 자체의 개발자 콘솔에만
@@ -419,7 +462,7 @@ Chrome의 방문 기록을 읽으며, 이 기능은 끌 수 있습니다.</p>
 그곳에서 한 질문도 설정한 AI 서비스로 갑니다. 시크릿 데이터가 담긴 대화는 Drive에 업로드되지
 않고, 색인되지 않고, 프로필에 쓰이지 않으며, 시크릿 창이 모두 닫히면 삭제됩니다. 시크릿 창에서는
 캡처를 PageGenie에 저장할 수 없고, 그곳에서 묻기를 누른 캡처는 시크릿 창이 모두 닫히면
-삭제됩니다.</p>
+삭제됩니다. 로컬 에이전트 도구는 시크릿 탭에서 동작하지 않습니다.</p>
 
 <h2>6. 설정과 데이터 삭제</h2>
 <ul>
@@ -434,6 +477,9 @@ Chrome의 방문 기록을 읽으며, 이 기능은 끌 수 있습니다.</p>
       그룹을 제거할 수 있습니다. Drive의 <em>PageGenie</em> 폴더를 직접 삭제해도 됩니다. 이곳에서
       대화와 보관한 그룹을 내 컴퓨터의 폴더로 내보내거나 폴더에서 가져올 수도 있으며, 이때 다른
       곳으로 전송되는 것은 없습니다.</li>
+  <li><strong>설정 › 고급</strong>: 로컬 에이전트 도구를 끌 수 있습니다. 에이전트에서 PageGenie
+      서버를 지우면(Claude Code에서는 <code>claude mcp remove pagegenie</code>) 더는 실행되지
+      않습니다.</li>
   <li><strong>확장 프로그램을 삭제하면</strong> PageGenie가 이 브라우저에 저장한 모든 것이
       사라집니다. Drive의 파일과 Chrome의 북마크는 사용자의 것이므로 직접 삭제하기 전까지
       남습니다.</li>
