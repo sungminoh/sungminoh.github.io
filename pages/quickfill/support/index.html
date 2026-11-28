@@ -92,12 +92,14 @@ microphone off on QuickFill's home screen.</p>
   <li>AI actions (grammar, spelling, rewrite, translate, summarize, your own prompts) and dictation
       cleanup can use Apple Intelligence (iOS 26 or macOS 26 and later, on supported devices), an
       on-device model you download, or your own API connection.</li>
-  <li>Manage these in QuickFill › AI › language models. For an API connection, pick a provider
-      (OpenAI, Anthropic, Google Gemini, OpenRouter, Groq) or enter any OpenAI-compatible address,
-      then choose the model and enter your API key.</li>
-  <li>Your API key is stored in this device's Keychain. It is not synced or included in backups,
-      so enter it again on each device; the connection itself syncs and tells you when its key is
-      missing.</li>
+  <li>Manage these in QuickFill › AI › language models. For an API connection, choose a provider
+      (OpenAI, Anthropic, Google Gemini, OpenRouter, Groq) or a custom OpenAI-compatible server,
+      and paste your API key. Saving checks the key and picks a model; the address and
+      authentication are under Advanced.</li>
+  <li>From version 1.0.5 your API key is kept in iCloud Keychain, so QuickFill on your other
+      devices signed in to the same Apple Account uses it without entering it again. This needs
+      Passwords &amp; Keychain turned on in iCloud settings; until the key arrives, the connection
+      says its key is missing. Keys are never included in backups.</li>
   <li>A server on your local network, such as Ollama, can use a plain <code>http://</code>
       address. Allow Local Network access for QuickFill when iOS asks (Settings › Privacy &amp;
       Security › Local Network).</li>
@@ -114,8 +116,9 @@ between your iPhone, iPad and Mac through your own iCloud account.</p>
   <li>Every device must be signed in to the same Apple Account with iCloud turned on.</li>
   <li>Sync is on by default. Its settings let you turn it off, sync the clipboard or not, see the
       last sync and pending changes, and sync now.</li>
-  <li>API keys, models and audio recordings don't sync: enter keys and download models on each
-      device.</li>
+  <li>API keys sync through iCloud Keychain, not QuickFill's sync, so they need Passwords &amp;
+      Keychain turned on in iCloud settings.</li>
+  <li>Models and audio recordings don't sync: download models on each device.</li>
   <li>Clipboard items the Mac collects stay on the Mac until you save, pin or favorite them.</li>
 </ul>
 
@@ -217,11 +220,13 @@ Island와 잠금 화면에 남은 시간을 보여 주는 실시간 현황을 �
   <li>AI 액션(맞춤법, 문법, 다시 쓰기, 번역, 요약, 직접 만든 프롬프트)과 받아쓰기 후처리는 Apple
       Intelligence(iOS 26·macOS 26 이상, 지원 기기), 내려받은 기기 내 모델, 또는 사용자의 API
       연결로 실행할 수 있습니다.</li>
-  <li>QuickFill › AI › 언어 모델에서 관리합니다. API 연결은 프리셋(OpenAI, Anthropic, Google
-      Gemini, OpenRouter, Groq)을 고르거나 OpenAI 호환 주소를 입력한 뒤, 모델을 고르고 API 키를
-      입력하세요.</li>
-  <li>API 키는 이 기기의 키체인에 저장됩니다. 동기화되거나 백업에 포함되지 않으므로 기기마다 다시
-      입력해야 합니다. 연결 정보는 동기화되며, 키가 없으면 그렇게 알려 줍니다.</li>
+  <li>QuickFill › AI › 언어 모델에서 관리합니다. API 연결은 서비스(OpenAI, Anthropic, Google
+      Gemini, OpenRouter, Groq)나 OpenAI 호환 사용자 서버를 고르고 API 키를 붙여 넣으면 됩니다.
+      저장할 때 키를 확인하고 모델을 골라 주며, 주소와 인증 방식은 ‘고급’에 있습니다.</li>
+  <li>1.0.5부터 API 키는 iCloud 키체인에 보관되어, 같은 Apple 계정으로 로그인한 다른 기기의
+      QuickFill에서 다시 입력하지 않고 쓸 수 있습니다. iCloud 설정에서 ‘암호 및 키체인’이 켜져
+      있어야 하며, 키가 도착하기 전까지는 연결에 키가 없다고 표시됩니다. 키는 백업에 포함되지
+      않습니다.</li>
   <li>Ollama처럼 로컬 네트워크에 있는 서버는 암호화되지 않은 <code>http://</code> 주소를 쓸 수
       있습니다. iOS가 물으면 QuickFill의 로컬 네트워크 접근을 허용하세요(설정 › 개인정보 보호 및
       보안 › 로컬 네트워크).</li>
@@ -238,8 +243,9 @@ Island와 잠금 화면에 남은 시간을 보여 주는 실시간 현황을 �
   <li>모든 기기가 같은 Apple 계정으로 로그인돼 있고 iCloud가 켜져 있어야 합니다.</li>
   <li>동기화는 기본으로 켜져 있습니다. 동기화 설정에서 끄거나, 클립보드 동기화 여부를 정하거나,
       마지막 동기화와 대기 중인 변경을 보거나, ‘지금 동기화’를 할 수 있습니다.</li>
-  <li>API 키, 모델, 녹음 파일은 동기화되지 않습니다. 키 입력과 모델 다운로드는 기기마다
-      해야 합니다.</li>
+  <li>API 키는 QuickFill 동기화가 아니라 iCloud 키체인으로 동기화되므로, iCloud 설정에서
+      ‘암호 및 키체인’이 켜져 있어야 합니다.</li>
+  <li>모델과 녹음 파일은 동기화되지 않습니다. 모델은 기기마다 내려받아야 합니다.</li>
   <li>Mac이 모은 클립보드 항목은 저장·고정·즐겨찾기 하기 전까지 그 Mac에만 남습니다.</li>
 </ul>
 
