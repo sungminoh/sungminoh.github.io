@@ -72,6 +72,19 @@ microphone stays open so that recording starts instantly, but audio is kept only
 recording. To end the session early, tap the minutes chip on the keyboard's toolbar, or turn the
 microphone off on QuickFill's home screen.</p>
 
+<h3>Saving copied text automatically</h3>
+<p>From version 1.0.7, turn on <strong>Auto-Save Copied Text</strong> at the top of the clipboard
+tab (or in Settings › Clipboard). QuickFill then saves the text you copied each time the app
+comes to the front or the keyboard opens. iOS doesn't let apps read the clipboard in the
+background, so if you copy several things in a row, only the last one is saved.</p>
+<ul>
+  <li>To stop iOS asking every time, tap <strong>Allow Paste in Settings</strong> under the switch
+      and set <strong>Paste from Other Apps</strong> to <strong>Allow</strong>.</li>
+  <li>Passwords from password managers are never read. Auto-saved items are marked
+      <strong>Auto-saved</strong>, stay on that device for 7 days (500 items), and sync once you
+      save, pin or favorite one.</li>
+</ul>
+
 <h2>Speech models</h2>
 <ul>
   <li>Download a model in QuickFill › Home › speech recognition model. Recognition runs on your
@@ -119,7 +132,8 @@ between your iPhone, iPad and Mac through your own iCloud account.</p>
   <li>API keys sync through iCloud Keychain, not QuickFill's sync, so they need Passwords &amp;
       Keychain turned on in iCloud settings.</li>
   <li>Models and audio recordings don't sync: download models on each device.</li>
-  <li>Clipboard items the Mac collects stay on the Mac until you save, pin or favorite them.</li>
+  <li>Clipboard items the Mac (or iPhone and iPad, with auto-save on) collects stay on that device
+      until you save, pin or favorite them.</li>
 </ul>
 
 <h2>Mac</h2>
@@ -201,6 +215,17 @@ Island와 잠금 화면에 남은 시간을 보여 주는 실시간 현황을 �
 마이크를 열어 두지만, 오디오는 녹음하는 동안만 보관됩니다. 세션을 일찍 끝내려면 키보드 도구
 막대의 남은 분 표시를 누르거나 QuickFill 홈 화면에서 ‘마이크 끄기’를 누르세요.</p>
 
+<h3>복사한 내용 자동 저장</h3>
+<p>1.0.7부터 클립보드 탭 맨 위(또는 설정 › 클립보드)에서 <strong>복사한 내용 자동 저장</strong>을
+켜면, 앱이 화면에 나타나거나 키보드가 열릴 때마다 복사한 텍스트를 저장합니다. iOS는 백그라운드에서
+클립보드를 읽지 못하게 하므로, 그 사이에 여러 번 복사했다면 마지막 것만 저장됩니다.</p>
+<ul>
+  <li>매번 묻지 않게 하려면 스위치 아래의 <strong>설정 앱에서 붙여넣기 허용</strong>을 눌러
+      <strong>다른 앱에서 붙여넣기</strong>를 <strong>허용</strong>으로 바꾸세요.</li>
+  <li>비밀번호 관리자의 비밀번호는 읽지 않습니다. 자동 저장한 항목에는 <strong>자동 저장</strong>
+      표시가 붙고, 그 기기에 7일(500개) 동안 남으며, 저장·고정·즐겨찾기 하면 동기화됩니다.</li>
+</ul>
+
 <h2>음성 인식 모델</h2>
 <ul>
   <li>QuickFill › 홈 › 음성 인식 모델에서 모델을 내려받으세요. 인식은 기기 안에서 이루어지며,
@@ -246,7 +271,8 @@ Island와 잠금 화면에 남은 시간을 보여 주는 실시간 현황을 �
   <li>API 키는 QuickFill 동기화가 아니라 iCloud 키체인으로 동기화되므로, iCloud 설정에서
       ‘암호 및 키체인’이 켜져 있어야 합니다.</li>
   <li>모델과 녹음 파일은 동기화되지 않습니다. 모델은 기기마다 내려받아야 합니다.</li>
-  <li>Mac이 모은 클립보드 항목은 저장·고정·즐겨찾기 하기 전까지 그 Mac에만 남습니다.</li>
+  <li>Mac이(자동 저장을 켰다면 iPhone·iPad도) 모은 클립보드 항목은 저장·고정·즐겨찾기 하기
+      전까지 그 기기에만 남습니다.</li>
 </ul>
 
 <h2>Mac</h2>

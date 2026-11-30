@@ -37,7 +37,7 @@
 <main>
 
 <h1>QuickFill — Privacy Policy</h1>
-<p class="meta">Effective 27 November 2026 · Developer: Sungmin Oh</p>
+<p class="meta">Effective 30 November 2026 · Developer: Sungmin Oh</p>
 <p class="langs"><a href="#ko">한국어로 보기 ↓</a></p>
 
 <p class="lede"><strong>QuickFill does not collect your data.</strong> There is no account,
@@ -68,8 +68,9 @@ for Mac.</p>
       <td>The Keychain. From version 1.0.5 they are kept in iCloud Keychain, so your other
           devices signed in to the same Apple Account can use them (see 2.4). They are never
           included in backup files.</td></tr>
-  <tr><td>Clipboard items the Mac collects automatically</td>
-      <td>On that Mac only (see 4.2).</td></tr>
+  <tr><td>Clipboard items collected automatically (by the Mac, and by iPhone and iPad if you
+          turn it on)</td>
+      <td>On that device only (see 3.3 and 4.2).</td></tr>
   <tr><td>Speech and language models</td>
       <td>Downloaded to the device when you choose them (see 2.3).</td></tr>
   <tr><td>Diagnostic records</td>
@@ -151,8 +152,8 @@ data.</p>
       model; the key syncs separately, see below), and shared settings such as the cleanup style
       and your custom prompt.</li>
   <li><strong>Never synced:</strong> audio recordings, speech and language models, clipboard
-      items marked sensitive, clipboard items the Mac collected automatically (until you save,
-      pin or favorite one), and settings that belong to one device.</li>
+      items marked sensitive, clipboard items collected automatically on the Mac or on iPhone
+      and iPad (until you save, pin or favorite one), and settings that belong to one device.</li>
 </ul>
 <p>Turning sync off keeps the copy in iCloud. To remove it, use the option in QuickFill's sync
 settings that deletes QuickFill's data (or only the clipboard) from iCloud.</p>
@@ -193,9 +194,25 @@ QuickFill's keyboard needs Full Access to:</p>
   <li>The selected text, or the text around the cursor that the app you are typing in makes
       available, is read only while the AI tab is open, to show it as a preview, and is passed
       to the QuickFill app only when you tap an action.</li>
-  <li>The clipboard is read only when you open the clipboard panel (to show what is on it; a
+  <li>The clipboard is read when you open the clipboard panel (to show what is on it; a
       password manager's item is masked) or choose the clipboard as an AI action's input. It is
-      saved to QuickFill only when you tap save.</li>
+      saved to QuickFill only when you tap save, unless you turn on automatic saving (see 3.3).</li>
+</ul>
+
+<h3>3.3 Saving copied text automatically</h3>
+<p>From version 1.0.7, QuickFill for iPhone and iPad can save the text you copy. This is
+<strong>off</strong> until you turn on Auto-Save Copied Text in the clipboard tab or settings.
+When it is on, the app reads the clipboard each time it comes to the front, and the keyboard
+(with Full Access) each time it opens, and saves new plain text it finds there. iOS does not let
+any app read the clipboard in the background, so nothing is read in between. Unless Paste from
+Other Apps is set to Allow in iOS Settings › QuickFill, iOS asks you before the app reads it.</p>
+<ul>
+  <li>Items marked concealed (passwords from password managers), transient or auto-generated are
+      not read; text larger than 1 MB is not kept.</li>
+  <li>These items stay <strong>on that device only</strong>, for 7 days and up to 500 items by
+      default, and are synced only once you save, pin or favorite one.</li>
+  <li>Turning it off stops the reading; items already saved stay until they expire or you delete
+      them.</li>
 </ul>
 
 <h2>4. The Mac app</h2>
@@ -220,7 +237,7 @@ or favorite one. It never collects:</p>
 </ul>
 <p>On macOS 15.4 and later you decide in System Settings › Privacy &amp; Security whether
 QuickFill may read the pasteboard. If you set it to ask or deny, QuickFill does not read the
-pasteboard on its own, so nothing is collected.</p>
+pasteboard on its own, so nothing is collected. For iPhone and iPad, see 3.3.</p>
 
 <h3>4.3 Which app you were using</h3>
 <p>The Mac app saves the identifier of the app you were in (for example
@@ -277,7 +294,8 @@ data, and does not track you across apps or websites.</p>
       to 24) even if pinned, and are never synced or included in backup files.</li>
   <li><strong>AI action history</strong> — 90 days and at most 500 runs; favorites are kept, and
       saving can be turned off. Runs on a password manager's item are never saved.</li>
-  <li><strong>Clipboard items the Mac collected</strong> — 7 days and 500 items.</li>
+  <li><strong>Clipboard items collected automatically</strong> (Mac, and iPhone and iPad if
+      turned on) — 7 days and 500 items.</li>
 </ul>
 
 <h3>8.2 Deleting</h3>
@@ -288,16 +306,19 @@ data, and does not track you across apps or websites.</p>
   <li><strong>Everything on this device</strong> — "erase all data" in settings removes this
       device's vocabulary, history and recordings, clipboard items, snippets, AI actions and
       their history, API connections, API keys kept on this device only, and settings (on iPhone
-      and iPad, also the diagnostic records). Data in iCloud and on your other devices stays,
-      and so do API keys in iCloud Keychain.</li>
+      and iPad, also the diagnostic records). Data in iCloud and on your other devices stays.
+      API keys in iCloud Keychain stay too, unless you choose "Including API Keys" (from version
+      1.0.7), which deletes every QuickFill API key from iCloud Keychain and so from your other
+      devices.</li>
   <li><strong>Your iCloud copy</strong> — use the option in QuickFill's sync settings to delete
       QuickFill's data from iCloud. Your other devices stop syncing until you turn sync on
-      again. API keys are in iCloud Keychain, not with this data: to remove one, delete its API
+      again. API keys are in iCloud Keychain, not with this data: to remove them as well, choose
+      "Including API Keys" in the same dialog (from version 1.0.7), or delete each API
       connection.</li>
   <li><strong>Models</strong> — can be removed in the speech model and language model lists.</li>
   <li><strong>The app</strong> — deleting it removes its data from the device. Its copy in iCloud
       stays until you delete it as above, and API keys stay in iCloud Keychain; to remove them,
-      delete their API connections first.</li>
+      first delete their API connections or erase all data "Including API Keys".</li>
 </ul>
 
 <h3>8.3 Backup files</h3>
@@ -321,7 +342,7 @@ effective date.</p>
 <hr class="lang">
 
 <h1 id="ko" style="margin-top:3rem">QuickFill — 개인정보처리방침</h1>
-<p class="meta">시행일 2026년 11월 27일 · 개발자: 오성민</p>
+<p class="meta">시행일 2026년 11월 30일 · 개발자: 오성민</p>
 
 <p class="lede"><strong>QuickFill은 사용자의 데이터를 수집하지 않습니다.</strong> 계정도,
 분석 도구도, 추적도, 광고도, 크래시 리포팅 서비스도 없습니다. 개발자는 서버를 운영하지
@@ -348,8 +369,8 @@ iCloud 동기화를 켰다면 사용자 본인의 iCloud 계정에만 저장됩�
       <td>키체인에 저장됩니다. 1.0.5부터는 iCloud 키체인에 보관되어, 같은 Apple 계정으로
           로그인한 다른 기기에서도 쓸 수 있습니다(2.4 참고). 백업 파일에는 포함되지
           않습니다.</td></tr>
-  <tr><td>Mac이 자동으로 모은 클립보드 항목</td>
-      <td>그 Mac에만 있습니다(4.2 참고).</td></tr>
+  <tr><td>자동으로 모은 클립보드 항목(Mac, 그리고 켠 경우 iPhone·iPad)</td>
+      <td>그 기기에만 있습니다(3.3, 4.2 참고).</td></tr>
   <tr><td>음성 인식 모델과 언어 모델</td>
       <td>사용자가 고를 때 기기에 내려받습니다(2.3 참고).</td></tr>
   <tr><td>진단 기록</td>
@@ -422,8 +443,8 @@ QuickFill 설정에서 끌 수 있고 클립보드는 따로 끌 수 있습니�
       단어장, AI 액션과 실행 기록, API 연결 정보(이름, 주소, 모델. 키는 아래처럼 따로
       동기화), 후처리 스타일과 직접 쓴 프롬프트 같은 공통 설정.</li>
   <li><strong>동기화되지 않는 것:</strong> 녹음 파일, 음성 인식·언어 모델, 민감한 항목으로 표시된
-      클립보드 항목, Mac이 자동으로 모은 클립보드 항목(저장·고정·즐겨찾기 하기 전까지), 기기별
-      설정.</li>
+      클립보드 항목, Mac이나 iPhone·iPad가 자동으로 모은 클립보드 항목(저장·고정·즐겨찾기 하기
+      전까지), 기기별 설정.</li>
 </ul>
 <p>동기화를 꺼도 iCloud의 사본은 남습니다. 지우려면 QuickFill 동기화 설정에서 iCloud의
 QuickFill 데이터(또는 클립보드만)를 삭제하세요.</p>
@@ -461,8 +482,24 @@ QuickFill 키보드는 다음을 위해 전체 접근이 필요합니다.</p>
   <li>선택한 텍스트나, 입력 중인 앱이 제공하는 커서 주변 텍스트는 AI 탭이 열려 있을 때만
       미리 보기로 읽고, 액션을 누를 때만 QuickFill 앱으로 넘깁니다.</li>
   <li>클립보드는 클립보드 패널을 열 때(현재 내용을 보여 주기 위해. 비밀번호 관리자의 항목은
-      가려서 표시)나 AI 액션의 입력으로 클립보드를 고를 때만 읽습니다. 저장 버튼을 누를 때만
-      QuickFill에 저장됩니다.</li>
+      가려서 표시)나 AI 액션의 입력으로 클립보드를 고를 때 읽습니다. 자동 저장을 켜지 않았다면
+      저장 버튼을 누를 때만 QuickFill에 저장됩니다(3.3 참고).</li>
+</ul>
+
+<h3>3.3 복사한 내용 자동 저장</h3>
+<p>1.0.7부터 iPhone·iPad용 QuickFill은 복사한 텍스트를 저장할 수 있습니다. 클립보드 탭이나
+설정에서 ‘복사한 내용 자동 저장’을 켜기 전까지는 <strong>꺼져 있습니다</strong>. 켜면 앱은 화면에
+나타날 때마다, 키보드는(전체 접근 허용 시) 열릴 때마다 클립보드를 읽고 새 일반 텍스트가 있으면
+저장합니다. iOS는 어떤 앱도 백그라운드에서 클립보드를 읽지 못하게 하므로, 그 사이에는 읽지
+않습니다. iOS 설정 › QuickFill의 ‘다른 앱에서 붙여넣기’가 ‘허용’이 아니면 앱이 읽기 전에 iOS가
+사용자에게 묻습니다.</p>
+<ul>
+  <li>숨김(비밀번호 관리자의 비밀번호), 임시, 자동 생성으로 표시된 항목은 읽지 않으며, 1MB보다
+      큰 텍스트는 저장하지 않습니다.</li>
+  <li>이 항목은 <strong>그 기기에만</strong> 남으며, 기본 7일·최대 500개까지 보관되고,
+      저장·고정·즐겨찾기 해야 비로소 동기화됩니다.</li>
+  <li>끄면 더 이상 읽지 않습니다. 이미 저장된 항목은 보관 기간이 지나거나 직접 지울 때까지
+      남습니다.</li>
 </ul>
 
 <h2>4. Mac 앱</h2>
@@ -487,7 +524,7 @@ QuickFill 키보드는 다음을 위해 전체 접근이 필요합니다.</p>
 </ul>
 <p>macOS 15.4 이상에서는 QuickFill이 대지를 읽을 수 있는지 시스템 설정 › 개인정보 보호 및
 보안에서 정합니다. 묻기나 거부로 두면 QuickFill은 스스로 대지를 읽지 않으므로 아무것도 모으지
-않습니다.</p>
+않습니다. iPhone·iPad는 3.3을 참고하세요.</p>
 
 <h3>4.3 사용 중이던 앱</h3>
 <p>Mac 앱은 받아쓰기와 AI 액션 실행마다 그때 쓰던 앱의 식별자(예: <code>com.apple.Notes</code>)를
@@ -542,7 +579,8 @@ Sparkle)입니다. 진단 기록은
       삭제되며, 동기화되거나 백업 파일에 포함되지 않습니다.</li>
   <li><strong>AI 액션 실행 기록</strong> — 90일, 최대 500개. 즐겨찾기는 남으며, 저장을 끌 수
       있습니다. 비밀번호 관리자 항목으로 실행한 기록은 저장하지 않습니다.</li>
-  <li><strong>Mac이 모은 클립보드 항목</strong> — 7일, 500개.</li>
+  <li><strong>자동으로 모은 클립보드 항목</strong>(Mac, 그리고 켠 경우 iPhone·iPad) — 7일,
+      500개.</li>
 </ul>
 
 <h3>8.2 삭제</h3>
@@ -552,15 +590,17 @@ Sparkle)입니다. 진단 기록은
       기기에서도 사라집니다.</li>
   <li><strong>이 기기의 전체 데이터</strong> — 설정의 ‘모든 데이터 삭제’는 이 기기의 단어장,
       기록과 녹음, 클립보드, 스니펫, AI 액션과 실행 기록, API 연결, 이 기기에만 있는 API 키,
-      설정(iPhone·iPad에서는 진단 기록도)을 지웁니다. iCloud와 다른 기기의 데이터는 그대로 남고,
-      iCloud 키체인의 API 키도 남습니다.</li>
+      설정(iPhone·iPad에서는 진단 기록도)을 지웁니다. iCloud와 다른 기기의 데이터는 그대로
+      남습니다. iCloud 키체인의 API 키도 남지만, 1.0.7부터 ‘API 키까지’를 고르면 QuickFill의 API
+      키를 iCloud 키체인에서 모두 지워 다른 기기에서도 사라집니다.</li>
   <li><strong>iCloud 사본</strong> — QuickFill 동기화 설정에서 iCloud의 QuickFill 데이터를
       삭제하세요. 다른 기기는 동기화를 다시 켤 때까지 동기화를 멈춥니다. API 키는 이 데이터가
-      아니라 iCloud 키체인에 있으므로, 지우려면 해당 API 연결을 삭제하세요.</li>
+      아니라 iCloud 키체인에 있으므로, 함께 지우려면 같은 대화상자에서 ‘API 키까지’를
+      고르거나(1.0.7부터) 해당 API 연결을 삭제하세요.</li>
   <li><strong>모델</strong> — 음성 인식 모델과 언어 모델 목록에서 지울 수 있습니다.</li>
   <li><strong>앱</strong> — 앱을 삭제하면 기기의 데이터가 사라집니다. iCloud 사본은 위 방법으로
       지울 때까지 남고, API 키도 iCloud 키체인에 남습니다. 키까지 지우려면 먼저 API 연결을
-      삭제하세요.</li>
+      삭제하거나 ‘API 키까지’ 모든 데이터를 삭제하세요.</li>
 </ul>
 
 <h3>8.3 백업 파일</h3>
