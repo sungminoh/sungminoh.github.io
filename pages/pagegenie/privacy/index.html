@@ -38,7 +38,7 @@
 <main>
 
 <h1>PageGenie — Privacy Policy</h1>
-<p class="meta">Effective 27 November 2026 · Chrome extension · Developer: Sungmin Oh</p>
+<p class="meta">Effective 29 November 2026 · Chrome extension · Developer: Sungmin Oh</p>
 <p class="langs"><a href="#ko">한국어로 보기 ↓</a></p>
 
 <p class="lede"><strong>PageGenie does not collect your data.</strong> There is no PageGenie
@@ -79,8 +79,10 @@ local agent tools, to a program you run on your computer. The developer receives
           and the extension's in-page scripts cannot read. They are never synced or
           uploaded.</td></tr>
 </table>
-<p>Browsing history is not copied. PageGenie reads Chrome's history only to show results
-when you search on the New Tab page or in the address bar, and you can turn that off.</p>
+<p>Browsing history is not copied. PageGenie reads Chrome's history to show results when you
+search on the New Tab page or in the address bar, and when the AI you set up or a local agent
+looks for a page you visited (sections 2.1 and 2.5). One switch in Settings › Browsing &amp;
+Memory turns all of that off, and a site you excluded is never listed from history.</p>
 
 <h2>2. What leaves your browser</h2>
 
@@ -117,14 +119,26 @@ developer:</p>
       turn this off in Settings › AI. If you choose an embedding model for search by
       meaning, that text and short digests of your conversations go to it.</li>
   <li><strong>AI tools</strong>, on unless you turn them off in Settings › Advanced: while
-      answering, the AI may read elements of the current page and search your library.</li>
+      answering, the AI may read the current page and your other open tabs, take screenshots
+      of them with password, code and card fields drawn as dots, read what PageGenie keeps
+      (conversations, saved pages, parked groups, captures, what you picked, your profile and
+      instructions), and search your browsing history: the titles, addresses and visit times of
+      the pages it finds go to the AI. These tools never read incognito tabs, browser pages or
+      the Chrome Web Store.</li>
+  <li><strong>Act on pages</strong>, off until you turn it on in the side panel: the AI may
+      also click, type, choose, scroll, go to pages and open tabs. It acts at once on the page
+      you ask about; before it acts in another tab, opens a page or goes to another site, it
+      asks you to Allow or Deny. It never types into password, one-time code or card fields.
+      What it reads as it works goes to the AI, as above.</li>
   <li><strong>Your profile, when you ask for one</strong>: recent conversations go to the
       AI, which writes a short profile of you.</li>
   <li><strong>Model lists</strong>: PageGenie asks each service you set up which models it
       offers.</li>
 </ul>
-<p>Browsing history never goes to any AI, in any of the above. Conversations that hold data
-from incognito windows are never used for digests or your profile.</p>
+<p>Browsing history goes to the AI only when the AI searches it, as above, and never while
+history is off in Settings › Browsing &amp; Memory or for a site you excluded there.
+Conversations that hold data from incognito windows are never used for digests or your
+profile.</p>
 
 <div class="box">
   <p><strong>Retention by the AI service.</strong> For OpenAI, PageGenie asks that the
@@ -173,15 +187,22 @@ Sync when you have it on, under
 <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</p>
 
 <h3>2.5 Local agent tools, if you switch them on</h3>
-<p>Off until you switch them on in Settings › Advanced. They let a program you run on this
-computer, such as Claude Code, read and operate your tabs through PageGenie, once you add
+<p>Off until you switch them on in Settings › Agents. They let a program you run on this
+computer, such as Claude Code, use what you read and kept in PageGenie as context, and read
+and operate your tabs, through PageGenie, once you add
 PageGenie's MCP server (<code>pagegenie-agent</code>) to it: the program starts that server on
 your computer, and PageGenie connects to it there (127.0.0.1).</p>
 <ul>
   <li>What the program asks for goes to it, on your computer, through that server: the titles
       and addresses of your open tabs; the text of a page it reads, with what is typed or chosen
       in its fields, never a password, a one-time code or a card's number; and screenshots of a
-      tab, with password, code and card fields drawn as dots.</li>
+      tab, with password, code and card fields drawn as dots. Also what PageGenie keeps: your
+      conversations, parked groups, saved pages with the text, notes and summaries kept of them,
+      captures, what you picked on a tab, your profile unless you switched it off, your
+      instructions, and, while history is on, the titles, addresses and visit times of pages
+      from your history. Never your API keys or anything from incognito windows.</li>
+  <li>The program can add to your PageGenie conversations or start one. PageGenie keeps
+      those as it keeps your other conversations, synced to your Drive if you connected it.</li>
   <li>The program may send that on to the AI service it uses, under that service's terms and
       its own. PageGenie does not control what it does with it.</li>
   <li>It can read and act on your open tabs, except incognito tabs, browser pages and the
@@ -212,13 +233,15 @@ you the features you use.</p>
   <tr><td><code>sidePanel</code>, <code>contextMenus</code></td>
       <td>To open the side panel, and offer PageGenie's actions on right-click.</td></tr>
   <tr><td><code>tabs</code>, <code>tabGroups</code></td>
-      <td>To keep a conversation with its tab, list open tabs so you can park them, and
-          restore parked groups as Chrome tab groups.</td></tr>
+      <td>To keep a conversation with its tab, list open tabs so you can park them, restore
+          parked groups as Chrome tab groups, and let the AI you set up, or a local agent you
+          switch on, read and act in your tabs (sections 2.1 and 2.5).</td></tr>
   <tr><td><code>bookmarks</code></td>
       <td>To save pages to your library as bookmarks, and search your bookmarks.</td></tr>
   <tr><td><code>history</code></td>
       <td>To show your history in search on the New Tab page and in the address bar
-          (<code>pg</code>). It is never sent to any AI.</td></tr>
+          (<code>pg</code>), and let the AI you set up, or a local agent you switch on, find
+          pages you visited (sections 2.1 and 2.5).</td></tr>
   <tr><td><code>favicon</code></td>
       <td>To show site icons from Chrome's own cache, without contacting any site.</td></tr>
   <tr><td><code>storage</code>, <code>unlimitedStorage</code></td>
@@ -258,7 +281,9 @@ agent tools never act on incognito tabs.</p>
       conversations and parked groups from it. You can also delete the <em>PageGenie</em>
       folder in Drive yourself. There you can also export conversations and parked groups
       to a folder on your computer, and import them from one; nothing else is sent.</li>
-  <li><strong>Settings › Advanced</strong>: switch off local agent tools. Removing PageGenie's
+  <li><strong>Settings › Advanced</strong>: turn off AI tools. <strong>The side panel</strong>:
+      turn off Act on pages.</li>
+  <li><strong>Settings › Agents</strong>: switch off local agent tools. Removing PageGenie's
       server from your agent (<code>claude mcp remove pagegenie</code> in Claude Code) stops it
       being started.</li>
   <li><strong>Uninstalling</strong> removes everything PageGenie stored in this browser.
@@ -280,7 +305,7 @@ effective date.</p>
 <hr class="lang">
 
 <h1 id="ko" style="margin-top:3rem">PageGenie — 개인정보처리방침</h1>
-<p class="meta">시행일 2026년 11월 27일 · Chrome 확장 프로그램 · 개발자: 오성민</p>
+<p class="meta">시행일 2026년 11월 29일 · Chrome 확장 프로그램 · 개발자: 오성민</p>
 
 <p class="lede"><strong>PageGenie는 사용자의 데이터를 수집하지 않습니다.</strong> PageGenie
 계정도, 서버도, 분석 도구도, 추적도, 광고도 없습니다. PageGenie가 보관하는 내용은 브라우저에
@@ -317,8 +342,10 @@ effective date.</p>
           확장 프로그램의 페이지 내 스크립트는 이를 읽을 수 없습니다. 동기화되거나
           업로드되지 않습니다.</td></tr>
 </table>
-<p>방문 기록은 복사하지 않습니다. 새 탭 페이지나 주소창에서 검색할 때 결과를 보여주기 위해서만
-Chrome의 방문 기록을 읽으며, 이 기능은 끌 수 있습니다.</p>
+<p>방문 기록은 복사하지 않습니다. 새 탭 페이지나 주소창에서 검색할 때 결과를 보여주기 위해,
+그리고 설정한 AI나 로컬 에이전트가 방문했던 페이지를 찾을 때(2.1절, 2.5절) Chrome의 방문 기록을
+읽습니다. 설정 › 탐색 및 기억의 스위치 하나로 이 모두를 끌 수 있고, 제외한 사이트는 방문 기록에서
+나열하지 않습니다.</p>
 
 <h2>2. 브라우저 밖으로 나가는 것</h2>
 
@@ -350,13 +377,22 @@ Chrome의 방문 기록을 읽으며, 이 기능은 끌 수 있습니다.</p>
       보관한 페이지의 텍스트와 그룹 메모를 보냅니다. 설정 › AI에서 끌 수 있습니다. 의미 검색에
       쓸 임베딩 모델을 고르면, 그 텍스트와 대화의 짧은 요약이 그 모델로 갑니다.</li>
   <li><strong>AI 도구</strong>(설정 › 고급에서 끄지 않는 한 켜져 있음): 답하는 동안 AI가 현재
-      페이지의 요소를 읽고 라이브러리를 검색할 수 있습니다.</li>
+      페이지와 열린 다른 탭을 읽고, 그 스크린샷을 찍고(비밀번호·코드·카드 입력칸은 점으로 표시),
+      PageGenie가 보관하는 것(대화, 저장한 페이지, 보관한 그룹, 캡처, 고른 요소, 프로필과 지시문)을
+      읽고, 방문 기록을 검색할 수 있습니다. 찾은 페이지의 제목, 주소, 방문 시각이 AI로 갑니다. 이
+      도구는 시크릿 탭, 브라우저 페이지, Chrome 웹 스토어를 읽지 않습니다.</li>
+  <li><strong>페이지 조작</strong>(사이드 패널에서 켜기 전까지 꺼져 있음): AI가 클릭, 입력, 선택,
+      스크롤, 페이지 이동, 탭 열기까지 할 수 있습니다. 질문한 페이지에서는 바로 작업하고, 다른
+      탭에서 작업하거나 페이지를 열거나 다른 사이트로 가기 전에는 허용할지 거부할지 묻습니다.
+      비밀번호·일회용 코드·카드 입력칸에는 입력하지 않습니다. 작업하며 읽은 내용은 위와 같이 AI로
+      갑니다.</li>
   <li><strong>프로필(요청한 경우)</strong>: 최근 대화를 AI에 보내 사용자에 관한 짧은 프로필을
       쓰게 합니다.</li>
   <li><strong>모델 목록</strong>: 설정한 각 서비스에 어떤 모델을 제공하는지 묻습니다.</li>
 </ul>
-<p>위 어느 경우에도 방문 기록은 AI로 가지 않습니다. 시크릿 창의 데이터가 담긴 대화는 대화
-요약이나 프로필에 쓰이지 않습니다.</p>
+<p>방문 기록은 위와 같이 AI가 검색할 때만 AI로 가며, 설정 › 탐색 및 기억에서 방문 기록을 끈
+동안이나 그곳에서 제외한 사이트는 가지 않습니다. 시크릿 창의 데이터가 담긴 대화는 대화 요약이나
+프로필에 쓰이지 않습니다.</p>
 
 <div class="box">
   <p><strong>AI 서비스의 데이터 보존.</strong> OpenAI에는 해당 요청을 저장하지 말 것을
@@ -397,14 +433,19 @@ Chrome의 방문 기록을 읽으며, 이 기능은 끌 수 있습니다.</p>
 동기화로 전달됩니다.</p>
 
 <h3>2.5 로컬 에이전트 도구(켠 경우)</h3>
-<p>설정 › 고급에서 켜기 전까지 꺼져 있습니다. Claude Code처럼 이 컴퓨터에서 실행한 프로그램에
-PageGenie의 MCP 서버(<code>pagegenie-agent</code>)를 추가하면, 그 프로그램이 PageGenie로 탭을
-읽고 조작할 수 있습니다. 서버는 그 프로그램이 이 컴퓨터에서 실행하고, PageGenie는 이 컴퓨터
+<p>설정 › 에이전트에서 켜기 전까지 꺼져 있습니다. Claude Code처럼 이 컴퓨터에서 실행한 프로그램에
+PageGenie의 MCP 서버(<code>pagegenie-agent</code>)를 추가하면, 그 프로그램이 PageGenie를 통해
+내가 읽고 남긴 것을 맥락으로 쓰고, 탭을 읽고 조작할 수 있습니다. 서버는 그 프로그램이 이 컴퓨터에서 실행하고, PageGenie는 이 컴퓨터
 안(127.0.0.1)에서 그 서버에 연결합니다.</p>
 <ul>
   <li>그 프로그램이 요청한 것은 그 서버를 거쳐 이 컴퓨터 안의 그 프로그램으로 갑니다. 열린 탭의
       제목과 주소, 읽은 페이지의 텍스트(입력칸에 입력하거나 고른 값 포함, 비밀번호·일회용 코드·카드
-      번호는 제외), 탭의 스크린샷(비밀번호·코드·카드 입력칸은 점으로 표시)입니다.</li>
+      번호는 제외), 탭의 스크린샷(비밀번호·코드·카드 입력칸은 점으로 표시)입니다. PageGenie가
+      보관하는 것도 갑니다. 대화, 보관한 그룹, 저장한 페이지와 그 텍스트·메모·요약, 캡처, 탭에서
+      고른 요소, 끄지 않은 경우 프로필, 지시문, 그리고 방문 기록을 켠 동안 방문 기록의 페이지
+      제목·주소·방문 시각입니다. API 키와 시크릿 창의 내용은 가지 않습니다.</li>
+  <li>그 프로그램은 PageGenie의 대화에 내용을 더하거나 새 대화를 시작할 수 있습니다. PageGenie는
+      이를 다른 대화처럼 보관하며, Drive를 연결했다면 동기화합니다.</li>
   <li>그 프로그램은 이를 자신이 쓰는 AI 서비스로 보낼 수 있으며, 이는 그 서비스와 프로그램의
       약관을 따릅니다. PageGenie는 그 프로그램이 이를 어떻게 쓰는지 통제하지 않습니다.</li>
   <li>시크릿 탭, 브라우저 페이지, Chrome 웹 스토어를 제외한 열린 탭을 읽고 조작할 수 있으며,
@@ -434,12 +475,13 @@ PageGenie의 MCP 서버(<code>pagegenie-agent</code>)를 추가하면, 그 프�
       <td>사이드 패널을 열고, 오른쪽 클릭 메뉴에 PageGenie의 작업을 넣기 위해서입니다.</td></tr>
   <tr><td><code>tabs</code>, <code>tabGroups</code></td>
       <td>대화를 그 탭에 이어 두고, 열린 탭을 보관할 수 있게 나열하고, 보관한 그룹을 Chrome 탭
-          그룹으로 복원하기 위해서입니다.</td></tr>
+          그룹으로 복원하고, 설정한 AI나 켠 로컬 에이전트가 탭을 읽고 조작하게 하기
+          위해서입니다(2.1절, 2.5절).</td></tr>
   <tr><td><code>bookmarks</code></td>
       <td>페이지를 북마크로 라이브러리에 저장하고, 북마크를 검색하기 위해서입니다.</td></tr>
   <tr><td><code>history</code></td>
-      <td>새 탭 페이지와 주소창(<code>pg</code>) 검색에 방문 기록을 보여주기 위해서입니다. AI로는
-          보내지 않습니다.</td></tr>
+      <td>새 탭 페이지와 주소창(<code>pg</code>) 검색에 방문 기록을 보여주고, 설정한 AI나 켠 로컬
+          에이전트가 방문했던 페이지를 찾게 하기 위해서입니다(2.1절, 2.5절).</td></tr>
   <tr><td><code>favicon</code></td>
       <td>어떤 사이트에도 접속하지 않고 Chrome 자체 캐시의 사이트 아이콘을 보여주기
           위해서입니다.</td></tr>
@@ -477,7 +519,9 @@ PageGenie의 MCP 서버(<code>pagegenie-agent</code>)를 추가하면, 그 프�
       그룹을 제거할 수 있습니다. Drive의 <em>PageGenie</em> 폴더를 직접 삭제해도 됩니다. 이곳에서
       대화와 보관한 그룹을 내 컴퓨터의 폴더로 내보내거나 폴더에서 가져올 수도 있으며, 이때 다른
       곳으로 전송되는 것은 없습니다.</li>
-  <li><strong>설정 › 고급</strong>: 로컬 에이전트 도구를 끌 수 있습니다. 에이전트에서 PageGenie
+  <li><strong>설정 › 고급</strong>: AI 도구를 끌 수 있습니다. <strong>사이드 패널</strong>: 페이지
+      조작을 끌 수 있습니다.</li>
+  <li><strong>설정 › 에이전트</strong>: 로컬 에이전트 도구를 끌 수 있습니다. 에이전트에서 PageGenie
       서버를 지우면(Claude Code에서는 <code>claude mcp remove pagegenie</code>) 더는 실행되지
       않습니다.</li>
   <li><strong>확장 프로그램을 삭제하면</strong> PageGenie가 이 브라우저에 저장한 모든 것이
