@@ -88,6 +88,13 @@ background, so if you copy several things in a row, only the last one is saved.<
 
 <h2>Speech models</h2>
 <ul>
+  <li>On iOS 26 and later, setup uses Apple's built-in speech recognition: there is no model to
+      download, and iOS fetches the language data. The open-source models below stay available in
+      QuickFill › Home › speech recognition model.</li>
+  <li><strong>OpenAI Live Transcription</strong> and <strong>Gemini Live Transcription</strong>
+      show the text while you speak. They use the key of your OpenAI or Gemini API connection,
+      and the audio goes to that provider (see the
+      <a href="../privacy/">privacy policy</a>, 2.1).</li>
   <li>Download a model in QuickFill › Home › speech recognition model. Recognition runs on your
       device and works offline once the model is downloaded.</li>
   <li>Models are large, so Wi-Fi is recommended: Whisper Base 145 MB, Whisper Small 485 MB,
@@ -117,6 +124,13 @@ background, so if you copy several things in a row, only the last one is saved.<
       dictations and snippets; you edit it before it's saved. Both go with every instruction, and
       with saved actions that have <strong>Use About Me and My Style</strong> on, and they sync to
       your other devices.</li>
+  <li>After a dictation, the keyboard's top row shows your two most recently used actions
+      (new built-in: <strong>Bottom Line First</strong>). Tap one to rewrite what you just
+      dictated. <strong>↺</strong> undoes the last change; the AI tab offers
+      <strong>Undo</strong> after <strong>Replace</strong> or <strong>Insert</strong> too.
+      <strong>⋯</strong> has your other actions and <strong>Back to the text before
+      cleanup</strong>. If an action can't run on this device, the tap opens the setup it
+      needs.</li>
   <li>Manage these in QuickFill › AI › language models. For an API connection, choose a provider
       (OpenAI, Anthropic, Google Gemini, OpenRouter, Groq) or a custom OpenAI-compatible server,
       and paste your API key. Saving checks the key and picks a model; the address and
@@ -242,6 +256,12 @@ Island와 잠금 화면에 남은 시간을 보여 주는 실시간 현황을 �
 
 <h2>음성 인식 모델</h2>
 <ul>
+  <li>iOS 26 이상에서는 설정할 때 iOS에 내장된 Apple 음성 인식을 사용합니다. 내려받을 모델이 없고,
+      언어 데이터는 iOS가 받아 옵니다. 아래의 오픈소스 모델은 QuickFill › 홈 › 음성 인식 모델에서
+      계속 쓸 수 있습니다.</li>
+  <li><strong>OpenAI 실시간 받아쓰기</strong>와 <strong>Gemini 실시간 받아쓰기</strong>는 말하는
+      동안 글자를 보여 줍니다. OpenAI 또는 Gemini API 연결의 키를 쓰며, 음성은 그 제공자에게
+      전송됩니다(<a href="../privacy/#ko">개인정보처리방침</a> 2.1 참고).</li>
   <li>QuickFill › 홈 › 음성 인식 모델에서 모델을 내려받으세요. 인식은 기기 안에서 이루어지며,
       내려받은 뒤에는 오프라인에서도 동작합니다.</li>
   <li>모델이 크므로 Wi‑Fi에서 받는 것을 권장합니다. Whisper Base 145MB, Whisper Small 485MB,
@@ -269,6 +289,11 @@ Island와 잠금 화면에 남은 시간을 보여 주는 실시간 현황을 �
       <strong>내 말투</strong>가 있습니다. 말투는 저장하기 전에 고칠 수 있습니다. 두 내용은 직접
       지시할 때마다, 그리고 <strong>나에 대한 정보·말투 사용</strong>을 켠 저장된 액션과 함께
       전송되며, 다른 기기로 동기화됩니다.</li>
+  <li>받아쓴 직후 키보드 맨 윗줄에 최근에 쓴 액션 두 개가 나타납니다(새 기본 액션:
+      <strong>두괄식 정리</strong>). 누르면 방금 받아쓴 글을 다시 씁니다. <strong>↺</strong>로
+      되돌릴 수 있고, AI 탭에서도 교체·삽입 뒤에 되돌릴 수 있습니다. <strong>⋯</strong>에는 다른
+      액션과 <strong>정리 전 원문으로</strong>가 있습니다. 이 기기에서 실행할 수 없는 액션을 누르면
+      필요한 설정 화면이 열립니다.</li>
   <li>QuickFill › AI › 언어 모델에서 관리합니다. API 연결은 서비스(OpenAI, Anthropic, Google
       Gemini, OpenRouter, Groq)나 OpenAI 호환 사용자 서버를 고르고 API 키를 붙여 넣으면 됩니다.
       저장할 때 키를 확인하고 모델을 골라 주며, 주소와 인증 방식은 ‘고급’에 있습니다.</li>
