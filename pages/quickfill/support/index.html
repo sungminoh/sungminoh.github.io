@@ -92,9 +92,14 @@ background, so if you copy several things in a row, only the last one is saved.<
       download, and iOS fetches the language data. The open-source models below stay available in
       QuickFill › Home › speech recognition model.</li>
   <li><strong>OpenAI Live Transcription</strong> and <strong>Gemini Live Transcription</strong>
-      show the text while you speak. They use the key of your OpenAI or Gemini API connection,
-      and the audio goes to that provider (see the
-      <a href="../privacy/">privacy policy</a>, 2.1).</li>
+      show the text while you speak, with the key of your OpenAI or Gemini API connection. From
+      version 1.1.1, <strong>Custom Server</strong> in the speech model list runs recognition on
+      any of your API connections, such as a proxy or your own server: pick the API, the
+      connection and the model ID. Its OpenAI-compatible transcription sends the recording when
+      you stop. The audio goes to that connection's server (see the
+      <a href="../privacy/">privacy policy</a>, 2.1). Speech engines are set up on each device;
+      on iPhone, <code>localhost</code> is the iPhone itself, so use your server's local network
+      address.</li>
   <li>Download a model in QuickFill › Home › speech recognition model. Recognition runs on your
       device and works offline once the model is downloaded.</li>
   <li>Models are large, so Wi-Fi is recommended: Whisper Base 145 MB, Whisper Small 485 MB,
@@ -141,7 +146,9 @@ background, so if you copy several things in a row, only the last one is saved.<
       says its key is missing. Keys are never included in backups.</li>
   <li>A server on your local network, such as Ollama, can use a plain <code>http://</code>
       address. Allow Local Network access for QuickFill when iOS asks (Settings › Privacy &amp;
-      Security › Local Network).</li>
+      Security › Local Network). From version 1.1.1, a connection with an API key needs an
+      <code>https://</code> address unless its server is on your device or local network;
+      otherwise QuickFill stops instead of sending the key unencrypted.</li>
   <li>On-device models need the GPU, which iOS allows only while QuickFill is on screen, so
       running one from the keyboard opens QuickFill briefly.</li>
   <li>With an API connection, the text you process is sent directly to that provider. See the
@@ -259,9 +266,13 @@ Island와 잠금 화면에 남은 시간을 보여 주는 실시간 현황을 �
   <li>iOS 26 이상에서는 설정할 때 iOS에 내장된 Apple 음성 인식을 사용합니다. 내려받을 모델이 없고,
       언어 데이터는 iOS가 받아 옵니다. 아래의 오픈소스 모델은 QuickFill › 홈 › 음성 인식 모델에서
       계속 쓸 수 있습니다.</li>
-  <li><strong>OpenAI 실시간 받아쓰기</strong>와 <strong>Gemini 실시간 받아쓰기</strong>는 말하는
-      동안 글자를 보여 줍니다. OpenAI 또는 Gemini API 연결의 키를 쓰며, 음성은 그 제공자에게
-      전송됩니다(<a href="../privacy/#ko">개인정보처리방침</a> 2.1 참고).</li>
+  <li><strong>OpenAI 실시간 받아쓰기</strong>와 <strong>Gemini 실시간 받아쓰기</strong>는 OpenAI
+      또는 Gemini API 연결의 키로, 말하는 동안 글자를 보여 줍니다. 1.1.1부터는 음성 인식 모델 목록의
+      <strong>직접 설정</strong>에서 API와 연결, 모델 ID를 골라 프록시나 직접 운영하는 서버 같은
+      어떤 API 연결로도 인식할 수 있습니다. 여기서 고를 수 있는 OpenAI 호환 받아쓰기는 녹음을 멈추면
+      녹음을 보냅니다. 음성은 그 연결의 서버로 전송됩니다(<a href="../privacy/#ko">개인정보처리방침</a>
+      2.1 참고). 음성 엔진은 기기마다 따로 설정합니다. iPhone에서 <code>localhost</code>는 iPhone
+      자신이므로, 서버의 로컬 네트워크 주소를 쓰세요.</li>
   <li>QuickFill › 홈 › 음성 인식 모델에서 모델을 내려받으세요. 인식은 기기 안에서 이루어지며,
       내려받은 뒤에는 오프라인에서도 동작합니다.</li>
   <li>모델이 크므로 Wi‑Fi에서 받는 것을 권장합니다. Whisper Base 145MB, Whisper Small 485MB,
@@ -303,7 +314,9 @@ Island와 잠금 화면에 남은 시간을 보여 주는 실시간 현황을 �
       않습니다.</li>
   <li>Ollama처럼 로컬 네트워크에 있는 서버는 암호화되지 않은 <code>http://</code> 주소를 쓸 수
       있습니다. iOS가 물으면 QuickFill의 로컬 네트워크 접근을 허용하세요(설정 › 개인정보 보호 및
-      보안 › 로컬 네트워크).</li>
+      보안 › 로컬 네트워크). 1.1.1부터 API 키가 있는 연결은 서버가 이 기기나 로컬 네트워크에 있지
+      않으면 <code>https://</code> 주소여야 하며, 그렇지 않으면 키를 암호화하지 않고 보내는 대신
+      멈춥니다.</li>
   <li>기기 내 모델은 GPU를 쓰는데, iOS는 QuickFill이 화면에 있을 때만 GPU를 허용하므로 키보드에서
       실행하면 QuickFill이 잠깐 열립니다.</li>
   <li>API 연결을 쓰면 처리할 텍스트가 해당 서비스로 직접 전송됩니다.
