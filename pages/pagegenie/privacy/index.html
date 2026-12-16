@@ -113,8 +113,8 @@ developer:</p>
 <ul>
   <li><strong>A question in the side panel</strong>: your question and the earlier turns of
       the conversation; the page's title and address; what you picked on the page and on the
-      window's other tabs, except items you switch off, or the page's text if you picked nothing, frames other sites put in the page included; what is
-      typed or chosen in the fields of what goes, never a password, a one-time code or a card's
+      window's other tabs, except items you switch off; the page's text, frames other sites put in
+      the page included, when nothing you picked is on that page; what is typed or chosen in the fields of what goes, never a password, a one-time code or a card's
       number; pictures in what you picked; library items you
       attach; and your profile, if it is on. The side panel shows what goes before you
       send.</li>
@@ -123,8 +123,8 @@ developer:</p>
   <li><strong>A Watch you start</strong> in the side panel: while it runs, each time the
       items it watches change, what changed goes to the AI with your instruction, as a question
       would: with the page's title and address and the conversation's recent turns. It uses no
-      tools, and its answer is kept as a conversation. It ends when you end it, close the side
-      panel, or its tab leaves the page.</li>
+      tools, and its answer is kept as a conversation. It ends when you end it or close the side
+      panel, and when its tab closes or leaves the page.</li>
   <li><strong>A capture you ask about</strong>: the picture goes to the AI with your
       questions from that tab, as pictures you pick do, until you remove it. Taking a capture
       sends nothing: the picture is made in your browser and put on your clipboard, and
@@ -226,9 +226,10 @@ your computer, and PageGenie connects to it there (127.0.0.1).</p>
       its own. PageGenie does not control what it does with it.</li>
   <li>It can read and act on your open tabs, except incognito tabs, browser pages and the
       Chrome Web Store.</li>
-  <li>A password you pipe into <code>pagegenie-agent secret</code> stays on this computer,
-      sealed in a file only its handle opens, for at most 5 minutes. The program and its AI
-      service get only the handle; PageGenie types the password once, only on the site it was
+  <li>A password you pipe into <code>pagegenie-agent secret</code> is sealed on this computer
+      in a file only its handle opens, and can be used once, within 5 minutes. The file is deleted
+      when it is used, and an unused one the next time a password is kept or used. The program
+      and its AI service get only the handle; PageGenie types the password once, only on the site it was
       kept for and only into a password, code or card field, and keeps none of it.</li>
   <li>None of it goes to the developer: only that local agent tools were used is counted
       (section 2.6). PageGenie connects only to a server on this computer, and the server takes
@@ -442,16 +443,16 @@ PageGenie 계정도, 추적도, 광고도 없습니다. PageGenie가 보관하�
 <p>전송되는 내용은 무엇을 하느냐에 따라 다릅니다.</p>
 <ul>
   <li><strong>사이드 패널에서 질문</strong>: 질문과 그 대화의 이전 내용, 페이지 제목과 주소,
-      페이지와 창의 다른 탭에서 고른 부분(끈 항목은 빼며, 고르지 않았으면 다른 사이트가 페이지에
-      넣은 프레임까지 포함한 페이지 텍스트), 그 안의 입력칸에 입력하거나 고른 값(비밀번호, 일회용 코드, 카드 번호는 보내지
+      페이지와 창의 다른 탭에서 고른 부분(끈 항목은 뺌), 그 페이지에서 고른 것이 없으면 다른
+      사이트가 페이지에 넣은 프레임까지 포함한 페이지 텍스트, 그 안의 입력칸에 입력하거나 고른 값(비밀번호, 일회용 코드, 카드 번호는 보내지
       않음), 고른 부분에 있는 그림, 첨부한
       라이브러리 항목, 그리고 켜 둔 경우 프로필. 보내기 전에 사이드 패널에서 무엇이 가는지
       보여줍니다.</li>
   <li><strong>페이지 안의 버블과 카드</strong>: 선택한 텍스트나 요소, 고른 요소 안의 그림, 누른 작업의 지시문.</li>
   <li><strong>사이드 패널에서 시작한 지켜보기</strong>: 실행되는 동안 지켜보는 항목이 바뀔 때마다
       바뀐 내용이 질문할 때처럼 지시문, 페이지 제목과 주소, 대화의 최근 내용과 함께 AI로 갑니다.
-      도구는 쓰지 않으며, 답변은 대화로 보관됩니다. 종료하거나, 사이드 패널을 닫거나, 그 탭이
-      페이지를 떠나면 끝납니다.</li>
+      도구는 쓰지 않으며, 답변은 대화로 보관됩니다. 종료하거나 사이드 패널을 닫으면, 그리고 그
+      탭이 닫히거나 페이지를 떠나면 끝납니다.</li>
   <li><strong>묻기를 누른 캡처</strong>: 고른 그림처럼, 빼기 전까지 그 탭에서 하는 질문과 함께
       그림이 AI로 갑니다. 캡처를 찍는 것만으로는 아무것도 전송되지 않습니다. 그림은 브라우저
       안에서 만들어져 클립보드에 들어가고, 다운로드하면 내 컴퓨터에 파일로 저장됩니다.</li>
@@ -535,7 +536,8 @@ PageGenie의 MCP 서버(<code>pagegenie-agent</code>)를 추가하면, 그 프�
       약관을 따릅니다. PageGenie는 그 프로그램이 이를 어떻게 쓰는지 통제하지 않습니다.</li>
   <li>시크릿 탭, 브라우저 페이지, Chrome 웹 스토어를 제외한 열린 탭을 읽고 조작할 수 있습니다.</li>
   <li><code>pagegenie-agent secret</code>에 넘긴 비밀번호는 이 컴퓨터에서 핸들로만 열 수 있는
-      파일에 봉인되어 최대 5분간 남습니다. 그 프로그램과 AI 서비스는 핸들만 받으며, PageGenie는
+      파일에 봉인되며, 5분 안에 한 번만 쓸 수 있습니다. 파일은 쓰면 지워지고, 쓰지 않은 파일은
+      다음에 비밀번호를 보관하거나 쓸 때 지워집니다. 그 프로그램과 AI 서비스는 핸들만 받으며, PageGenie는
       비밀번호를 보관할 때 지정한 사이트의 비밀번호·코드·카드 입력칸에 한 번만 입력하고 아무것도
       보관하지 않습니다.</li>
   <li>그 내용은 개발자에게 가지 않습니다. 로컬 에이전트 도구를 썼다는 사실만 집계됩니다(2.6절).
