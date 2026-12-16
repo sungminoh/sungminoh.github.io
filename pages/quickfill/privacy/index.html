@@ -37,15 +37,17 @@
 <main>
 
 <h1>QuickFill — Privacy Policy</h1>
-<p class="meta">Effective 15 December 2026 · Developer: Sungmin Oh</p>
+<p class="meta">Effective 16 December 2026 · Developer: Sungmin Oh</p>
 <p class="langs"><a href="#ko">한국어로 보기 ↓</a></p>
 
-<p class="lede"><strong>QuickFill does not collect your data.</strong> There is no account,
-no analytics, no tracking, no advertising, and no crash-reporting service. The developer
-runs no server. Speech is recognized on your device, unless you choose a speech engine that
-runs on an API connection. Your dictations, clipboard items and settings stay on your device and, if
-iCloud sync is on, in your own iCloud account. Apart from your iCloud, text and audio leave
-your device only when you use an AI or speech service you connected yourself.</p>
+<p class="lede"><strong>QuickFill never sends what you say or write to the developer.</strong>
+There is no account, no tracking, no advertising, and no crash-reporting service. Speech is
+recognized on your device, unless you choose a speech engine that runs on an API connection.
+Your dictations, clipboard items and settings stay on your device and, if iCloud sync is on,
+in your own iCloud account. Apart from your iCloud, text and audio leave your device only when
+you use an AI or speech service you connected yourself. From version 1.2 the apps count,
+anonymously, which features are used and whether they work (section 2.6); the keyboard counts
+nothing.</p>
 
 <p>This policy covers QuickFill for iPhone and iPad (the app and its keyboard) and QuickFill
 for Mac.</p>
@@ -229,6 +231,51 @@ account belongs to your Apple Account and is not accessible to the developer. Li
 data, QuickFill's data on your device can be included in your device's own backup (iCloud
 Backup or a computer backup) if you use one; downloaded speech models are excluded.</p>
 
+<h3 id="usage">2.6 Anonymous usage counts (version 1.2 and later)</h3>
+<p>To learn which features are used and whether they work, the QuickFill app on iPhone and
+iPad and QuickFill for Mac send short counts of what they did. Versions before 1.2 send
+nothing. The keyboard sends nothing at all: it does not contain this code, and nothing you do
+in the keyboard is counted. What is sent:</p>
+<ul>
+  <li><strong>Events, as fixed codes</strong> — the app opened, whether it is a new install
+      or an update, which kind of speech engine and cleanup model is set up, and whether sync,
+      history and (on iPhone and iPad) automatic saving of copied text are on. A dictation the
+      app processed ended, and how: recognized, nothing recognized, too short, failed or
+      cancelled, with a fixed reason code such as <code>no_model</code> if it failed; whether
+      it was for text or for an instruction; which speech model ran it (a catalog name such as
+      <code>whisper-base</code>, or only the kind of API service); how long the recording was;
+      whether cleanup and the dictation action were applied; on the Mac, whether the text was
+      pasted or left on the clipboard. An AI action or instruction the app ran ended, and how;
+      which kind of model ran it (Apple Intelligence, an on-device model by its catalog name,
+      or an API connection as the provider it points to, such as <code>openai</code>, or
+      <code>custom</code>); whether it was a built-in action (by its fixed name, such as
+      <code>grammar</code>), one of your own, or an instruction you typed; whether it was a
+      first request, a follow-up or a retry. A speech or language model download (by its
+      catalog name) finished, failed or was cancelled. The iPhone setup
+      guide was finished or skipped, and on which step. On the Mac, that the panel's clipboard,
+      snippet or history list was used to insert or copy, at most once per use of the app.
+      Durations are sent only as ranges, such as “1–3 seconds”.</li>
+  <li><strong>About the app and device</strong> — app version and build, operating system and
+      version, device model, language setting, whether the app came from the App Store,
+      TestFlight or the Mac download, and a country derived from the connection by
+      Cloudflare.</li>
+  <li><strong>A random device ID</strong> — created by the app, kept in this device's
+      Keychain, never synced, and not linked to your Apple Account or to any other app's
+      identifier. A random session ID groups the events of one use of the app.</li>
+</ul>
+<p><strong>Never sent:</strong> what you dictated or typed, audio, clipboard items, snippets,
+history, vocabulary, About Me, AI action names, prompts, instructions, inputs or outputs, the
+names of other apps or the app you paste into, API connection addresses, names, model names
+and keys, error messages, file names, your name, email address or Apple Account.</p>
+<p>The counts go to <code>collect.eoh-labs.com</code> (a Cloudflare Worker run by the
+developer), which forwards them to PostHog's EU servers for analysis. Your IP address is used
+only to deliver the request and to limit its rate; it is not stored with the counts. The
+counts are not used to track you across apps or websites, are not sold or shared, and are kept
+for up to one year. Debug and test builds send nothing.</p>
+<p>The device ID is shown on iPhone and iPad in Settings › How Data Is Handled, and on
+the Mac in Settings › General, under Anonymous Usage Statistics. To have its counts deleted,
+email it to the address in section 11.</p>
+
 <h2>3. The keyboard (iPhone and iPad)</h2>
 
 <h3>3.1 Why it asks for Full Access</h3>
@@ -322,11 +369,12 @@ the Lock Screen with the session's state (ready, recording or transcribing) and 
 The app updates it on the device. It contains no text and uses no push server.</p>
 
 <h2>6. What the developer receives</h2>
-<p><strong>Nothing.</strong> There is no backend, no telemetry, no analytics SDK, and no
+<p>Only the anonymous usage counts described in section 2.6, from version 1.2. There is no
 third-party tracking, advertising or crash-reporting library in either app. The third-party
 code in the apps is open-source libraries that run on your device (WhisperKit, FluidAudio, MLX
-Swift, Swift Transformers, and Sparkle for the Mac app's updates). Diagnostic records stay on
-your device unless you copy them into a message yourself.</p>
+Swift, Swift Transformers, and Sparkle for the Mac app's updates), and the developer's own
+counting library, which sends only what section 2.6 lists. Diagnostic records stay on your device unless you copy them into
+a message yourself.</p>
 <p>If you email support, the developer sees only what you choose to include.</p>
 
 <h2>7. Device permissions</h2>
@@ -383,6 +431,8 @@ data, and does not track you across apps or websites.</p>
       "Including API Keys" in the same dialog (from version 1.0.7), or delete each API
       connection.</li>
   <li><strong>Models</strong> — can be removed in the speech model and language model lists.</li>
+  <li><strong>Usage counts</strong> — email the device ID shown under Anonymous Usage
+      Statistics (section 2.6), and the counts recorded under it are deleted.</li>
   <li><strong>The app</strong> — deleting it removes its data from the device. Its copy in iCloud
       stays until you delete it as above, and API keys stay in iCloud Keychain; to remove them,
       first delete their API connections or erase all data "Including API Keys".</li>
@@ -397,7 +447,8 @@ unencrypted JSON file, so keep it somewhere safe. It is not sent anywhere unless
 it.</p>
 
 <h2>9. Children</h2>
-<p>QuickFill is not directed to children and collects no data from anyone.</p>
+<p>QuickFill is not directed to children and does not knowingly collect personal information
+from anyone.</p>
 
 <h2>10. Changes</h2>
 <p>If this policy changes, the revised version will be posted at this address with a new
@@ -410,14 +461,14 @@ effective date.</p>
 <hr class="lang">
 
 <h1 id="ko" style="margin-top:3rem">QuickFill — 개인정보처리방침</h1>
-<p class="meta">시행일 2026년 12월 15일 · 개발자: 오성민</p>
+<p class="meta">시행일 2026년 12월 16일 · 개발자: 오성민</p>
 
-<p class="lede"><strong>QuickFill은 사용자의 데이터를 수집하지 않습니다.</strong> 계정도,
-분석 도구도, 추적도, 광고도, 크래시 리포팅 서비스도 없습니다. 개발자는 서버를 운영하지
-않습니다. 음성은 기기 안에서 인식됩니다. API 연결로 실행되는 음성 엔진을 고른 경우만
-예외입니다. 받아쓴 내용, 클립보드 항목, 설정은 기기와, iCloud 동기화를 켰다면 사용자 본인의
-iCloud 계정에만 저장됩니다. iCloud를 제외하면, 텍스트와 음성은 사용자가 직접 연결한 AI·음성
-서비스를 쓸 때만 기기 밖으로 나갑니다.</p>
+<p class="lede"><strong>QuickFill은 사용자가 말하거나 쓴 내용을 개발자에게 보내지 않습니다.</strong>
+계정도, 추적도, 광고도, 크래시 리포팅 서비스도 없습니다. 음성은 기기 안에서 인식됩니다. API
+연결로 실행되는 음성 엔진을 고른 경우만 예외입니다. 받아쓴 내용, 클립보드 항목, 설정은 기기와,
+iCloud 동기화를 켰다면 사용자 본인의 iCloud 계정에만 저장됩니다. iCloud를 제외하면, 텍스트와
+음성은 사용자가 직접 연결한 AI·음성 서비스를 쓸 때만 기기 밖으로 나갑니다. 1.2 버전부터 앱은
+어떤 기능이 쓰이고 잘 되는지를 익명으로 셉니다(2.6절). 키보드는 아무것도 세지 않습니다.</p>
 
 <p>이 방침은 iPhone·iPad용 QuickFill(앱과 키보드)과 Mac용 QuickFill에 적용됩니다.</p>
 
@@ -579,6 +630,42 @@ QuickFill 데이터(또는 클립보드만)를 삭제하세요.</p>
 기기의 QuickFill 데이터도 사용자가 쓰는 기기 백업(iCloud 백업이나 컴퓨터 백업)에 포함될 수
 있습니다. 내려받은 음성 인식 모델은 제외됩니다.</p>
 
+<h3 id="usage-ko">2.6 익명 사용 통계 (1.2 버전부터)</h3>
+<p>어떤 기능이 쓰이고 잘 되는지 알기 위해, iPhone·iPad의 QuickFill 앱과 Mac용 QuickFill은
+자신이 한 일을 짧은 집계로 보냅니다. 1.2 이전 버전은 아무것도 보내지 않습니다. 키보드는 전혀
+보내지 않습니다. 키보드에는 이 코드가 없고, 키보드에서 한 일은 세지 않습니다. 보내는 것:</p>
+<ul>
+  <li><strong>정해진 코드로 된 이벤트</strong> — 앱을 열었음, 새로 설치했는지 업데이트했는지,
+      어떤 종류의 음성 엔진과 후처리 모델이 설정돼 있는지, 동기화·기록·(iPhone·iPad의) 복사한 내용
+      자동 저장이 켜져 있는지. 앱이 처리한 받아쓰기가 끝났고 어떻게 끝났는지: 인식됨, 인식된 음성
+      없음, 너무 짧음, 실패, 취소, 실패했다면 <code>no_model</code> 같은 정해진 사유 코드. 글을 넣는
+      받아쓰기였는지 지시를 넣는 받아쓰기였는지. 어떤 음성 모델로 처리했는지(<code>whisper-base</code>
+      같은 카탈로그 이름, API 서비스는 종류만). 녹음 길이. 후처리와 받아쓰기 액션이 적용됐는지.
+      Mac에서는 글이 붙여넣어졌는지 클립보드에 남았는지. 앱이 실행한 AI 액션이나 지시가 끝났고 어떻게
+      끝났는지, 어떤 종류의 모델이 처리했는지(Apple Intelligence, 카탈로그 이름의 기기 내 모델, API
+      연결은 가리키는 제공자 <code>openai</code> 같은 이름이나 <code>custom</code>), 기본 액션(정해진
+      이름, 예: <code>grammar</code>)인지 직접 만든 액션인지 직접 입력한 지시인지, 첫 요청인지 이어
+      묻기인지 다시 만들기인지. 음성·언어 모델 다운로드(카탈로그 이름)가 끝났는지, 실패했는지,
+      취소됐는지. iPhone 시작 안내를 마쳤는지 건너뛰었는지와 그
+      단계. Mac에서 패널의 클립보드·스니펫·기록 목록으로 넣거나 복사했음(앱을 한 번 쓰는 동안
+      최대 한 번). 걸린 시간은 “1–3초” 같은 구간으로만 보냅니다.</li>
+  <li><strong>앱과 기기 정보</strong> — 앱 버전과 빌드, 운영체제와 버전, 기기 모델, 언어 설정,
+      App Store·TestFlight·Mac 다운로드 중 어디서 받은 앱인지, Cloudflare가 연결로부터 판단한
+      국가.</li>
+  <li><strong>무작위 기기 ID</strong> — 앱이 만들어 이 기기의 키체인에 두며, 동기화되지 않고,
+      Apple 계정이나 다른 앱의 식별자와 연결되지 않습니다. 무작위 세션 ID는 앱을 한 번 쓰는 동안의
+      이벤트를 묶습니다.</li>
+</ul>
+<p><strong>보내지 않는 것:</strong> 받아쓰거나 입력한 글, 오디오, 클립보드 항목, 스니펫, 기록,
+단어장, 나에 대한 정보, AI 액션의 이름·프롬프트·지시·입력·결과, 다른 앱이나 붙여넣는 앱의 이름,
+API 연결의 주소·이름·모델 이름·키, 오류 메시지, 파일 이름, 사용자의 이름·이메일·Apple 계정.</p>
+<p>집계는 <code>collect.eoh-labs.com</code>(개발자가 운영하는 Cloudflare Worker)으로 가고, 분석을
+위해 PostHog의 EU 서버로 전달됩니다. IP 주소는 요청을 전달하고 빈도를 제한하는 데만 쓰며 집계와
+함께 저장하지 않습니다. 집계는 앱이나 웹사이트를 넘나드는 추적에 쓰이지 않고, 판매하거나 공유하지
+않으며, 최대 1년 동안 보관합니다. 디버그·테스트 빌드는 아무것도 보내지 않습니다.</p>
+<p>기기 ID는 iPhone·iPad에서는 설정 › 데이터 처리 방식, Mac에서는 설정 › 일반의 ‘익명 사용 통계’에
+있습니다. 그 ID의 집계를 지우려면 11절의 주소로 ID를 보내 주세요.</p>
+
 <h2>3. 키보드 (iPhone·iPad)</h2>
 
 <h3>3.1 전체 접근 허용이 필요한 이유</h3>
@@ -665,10 +752,10 @@ Releases에서 새 버전을 내려받습니다. 이 요청에는 음성, 텍스
 담지 않고 푸시 서버를 쓰지 않습니다.</p>
 
 <h2>6. 개발자가 받는 것</h2>
-<p><strong>없습니다.</strong> 백엔드도, 텔레메트리도, 분석 SDK도, 서드파티 추적·광고·크래시
-리포팅 라이브러리도 두 앱 모두에 없습니다. 앱에 포함된 서드파티 코드는 기기 안에서 실행되는
-오픈소스 라이브러리(WhisperKit, FluidAudio, MLX Swift, Swift Transformers, Mac 앱 업데이트용
-Sparkle)입니다. 진단 기록은 사용자가 직접 복사해 보내지 않는 한
+<p>1.2 버전부터 2.6절의 익명 사용 통계만 받습니다. 서드파티 추적·광고·크래시 리포팅
+라이브러리는 두 앱 모두에 없습니다. 앱에 포함된 서드파티 코드는 기기 안에서 실행되는 오픈소스
+라이브러리(WhisperKit, FluidAudio, MLX Swift, Swift Transformers, Mac 앱 업데이트용 Sparkle)와, 2.6절에
+적은 것만 보내는 개발자의 집계 라이브러리입니다. 진단 기록은 사용자가 직접 복사해 보내지 않는 한
 기기에만 남습니다.</p>
 <p>문의 메일을 보내면 개발자는 그 메일에 직접 담은 내용만 보게 됩니다.</p>
 
@@ -722,6 +809,8 @@ Sparkle)입니다. 진단 기록은 사용자가 직접 복사해 보내지 않�
       아니라 iCloud 키체인에 있으므로, 함께 지우려면 같은 대화상자에서 ‘API 키까지’를
       고르거나(1.0.7부터) 해당 API 연결을 삭제하세요.</li>
   <li><strong>모델</strong> — 음성 인식 모델과 언어 모델 목록에서 지울 수 있습니다.</li>
+  <li><strong>사용 통계</strong> — ‘익명 사용 통계’(2.6절)에 있는 기기 ID를 메일로 보내면 그 ID로
+      기록된 집계를 지웁니다.</li>
   <li><strong>앱</strong> — 앱을 삭제하면 기기의 데이터가 사라집니다. iCloud 사본은 위 방법으로
       지울 때까지 남고, API 키도 iCloud 키체인에 남습니다. 키까지 지우려면 먼저 API 연결을
       삭제하거나 ‘API 키까지’ 모든 데이터를 삭제하세요.</li>
@@ -734,7 +823,7 @@ Sparkle)입니다. 진단 기록은 사용자가 직접 복사해 보내지 않�
 한 어디로도 전송되지 않습니다.</p>
 
 <h2>9. 아동</h2>
-<p>QuickFill은 아동을 대상으로 하지 않으며, 누구로부터도 데이터를 수집하지 않습니다.</p>
+<p>QuickFill은 아동을 대상으로 하지 않으며, 누구로부터도 개인정보를 알면서 수집하지 않습니다.</p>
 
 <h2>10. 변경</h2>
 <p>이 방침이 변경되면 새 시행일과 함께 이 주소에 개정판을 게시합니다.</p>
