@@ -38,13 +38,14 @@
 <main>
 
 <h1>Rambledump — Privacy Policy</h1>
-<p class="meta">Effective 22 November 2026 · Developer: Sungmin Oh</p>
+<p class="meta">Effective 16 December 2026 · Developer: Sungmin Oh</p>
 <p class="langs"><a href="#ko">한국어로 보기 ↓</a></p>
 
-<p class="lede"><strong>Rambledump does not collect your data.</strong> There is no account,
-no analytics, no tracking, no advertising, and no crash-reporting service. Your notes are
-files in <em>your own</em> iCloud Drive and on your device. The developer has no server and
-no way to read them.</p>
+<p class="lede"><strong>Rambledump never sends what you write.</strong> There is no account,
+no tracking, no advertising, and no crash-reporting service. Your notes are files in
+<em>your own</em> iCloud Drive and on your device, and the developer has no way to read them.
+From version 1.4 the app counts, anonymously, which features are used and whether they
+work (section 2.6) — never their content.</p>
 
 <h2>1. Where your data lives</h2>
 <table>
@@ -140,11 +141,39 @@ you linked to. No other information about you is sent.</p>
 <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>. Your data in
 them belongs to your Apple Account.</p>
 
+<h3 id="usage">2.6 Anonymous usage counts (version 1.4 and later)</h3>
+<p>To learn which features are used and whether they work, the app sends short counts
+of what happened. Versions before 1.4 send nothing. What is sent:</p>
+<ul>
+  <li><strong>Events, as fixed codes</strong> — the app opened; a note was saved and from
+      where (for example the share sheet or a shortcut); an AI task (tagging, tidying) or a
+      chat answer finished, which kind of AI provider ran it, and if it failed, a fixed
+      reason code such as <code>rate_limited</code>; that a feature such as search or a
+      to-do checkbox was used. Counts are rounded into ranges where they could describe you
+      (the number of notes is sent as a range like “100–999”).</li>
+  <li><strong>About the app and device</strong> — app version and build, operating system and
+      version, device model, language setting, whether the app came from the App Store or
+      TestFlight, and a country derived from the connection by Cloudflare.</li>
+  <li><strong>A random device ID</strong> — created by the app, kept in this device's
+      Keychain, never synced, and not linked to your Apple Account or to any other app's
+      identifier. A random session ID groups the events of one use of the app.</li>
+</ul>
+<p><strong>Never sent:</strong> note or chat text, titles, tags, search terms, links, file
+or collection names, AI prompts or answers, error messages, API keys, your name, email
+address or Apple Account.</p>
+<p>The counts go to <code>collect.eoh-labs.com</code> (a Cloudflare Worker run by the
+developer), which forwards them to PostHog's EU servers for analysis. Your IP address is used
+only to deliver the request and to limit its rate; it is not stored with the counts. The
+counts are not used to track you across apps or websites, are not sold or shared, and are kept
+for up to one year. Debug and test builds send nothing.</p>
+<p>The device ID is shown in Settings › Info. To have its counts deleted, email it to the
+address in section 8.</p>
+
 <h2>3. What the developer receives</h2>
-<p><strong>Nothing.</strong> There is no backend server, no telemetry, no analytics SDK,
-and no third-party tracking or crash-reporting library in the app. Diagnostic logs stay
-on your device, are written through Apple's system logging, and deliberately exclude the
-content of your notes.</p>
+<p>Only the anonymous usage counts described in section 2.6. There is no third-party
+tracking, advertising or crash-reporting library in the app. Diagnostic logs stay on your
+device, are written through Apple's system logging, and deliberately exclude the content of
+your notes.</p>
 <p>If you email support, the developer sees only what you choose to include in that email.</p>
 
 <h2>4. Device permissions</h2>
@@ -173,10 +202,13 @@ or health data.</p>
   <li><strong>Everything</strong> — deleting the app removes its local database; your notes
       remain in iCloud Drive until you delete the <em>Rambledump</em> folder yourself,
       because they are your files.</li>
+  <li><strong>Usage counts</strong> — email the device ID from Settings › Info, and the
+      counts recorded under it are deleted.</li>
 </ul>
 
 <h2>6. Children</h2>
-<p>Rambledump is not directed to children and collects no data from anyone.</p>
+<p>Rambledump is not directed to children and does not knowingly collect personal
+information from anyone.</p>
 
 <h2>7. Changes</h2>
 <p>If this policy changes, the revised version will be posted at this address with a new
@@ -189,12 +221,12 @@ effective date.</p>
 <hr class="lang">
 
 <h1 id="ko" style="margin-top:3rem">Rambledump — 개인정보처리방침</h1>
-<p class="meta">시행일 2026년 11월 22일 · 개발자: 오성민</p>
+<p class="meta">시행일 2026년 12월 16일 · 개발자: 오성민</p>
 
-<p class="lede"><strong>Rambledump는 사용자의 데이터를 수집하지 않습니다.</strong> 계정도,
-분석 도구도, 추적도, 광고도, 크래시 리포팅 서비스도 없습니다. 작성한 노트는
-<em>사용자 본인의</em> iCloud Drive와 기기에 있는 파일이며, 개발자는 서버를 두고 있지
-않으므로 이를 읽을 방법이 없습니다.</p>
+<p class="lede"><strong>Rambledump는 사용자가 쓴 내용을 보내지 않습니다.</strong> 계정도,
+추적도, 광고도, 크래시 리포팅 서비스도 없습니다. 작성한 노트는 <em>사용자 본인의</em>
+iCloud Drive와 기기에 있는 파일이며, 개발자는 이를 읽을 방법이 없습니다. 1.4 버전부터 앱은
+어떤 기능이 쓰이고 잘 되는지를 익명으로 셉니다(2.6절). 내용은 세지도 보내지도 않습니다.</p>
 
 <h2>1. 데이터가 저장되는 곳</h2>
 <table>
@@ -283,10 +315,35 @@ effective date.</p>
 <a href="https://www.apple.com/legal/privacy/">Apple 개인정보처리방침</a>을 따릅니다.
 이 서비스들에 저장된 데이터는 사용자의 Apple 계정에 속합니다.</p>
 
+<h3 id="usage-ko">2.6 익명 사용 통계 (1.4 버전부터)</h3>
+<p>어떤 기능이 쓰이고 잘 되는지 알기 위해, 앱은 일어난 일을 짧은 집계로 보냅니다. 1.4 이전
+버전은 아무것도 보내지 않습니다. 보내는 것:</p>
+<ul>
+  <li><strong>정해진 코드로 된 이벤트</strong> — 앱을 열었음, 노트가 저장됐고 어디서
+      왔는지(예: 공유 시트, 단축어), AI 작업(태그 달기 · 다듬기)이나 챗 답변이 끝났고 어떤 종류의
+      AI 제공자가 처리했는지, 실패했다면 <code>rate_limited</code> 같은 정해진 사유 코드, 검색이나
+      할 일 체크박스 같은 기능을 썼음. 사용자를 설명할 수 있는 수치는 구간으로 보냅니다(노트 수는
+      “100–999” 같은 구간).</li>
+  <li><strong>앱과 기기 정보</strong> — 앱 버전과 빌드, 운영체제와 버전, 기기 모델, 언어 설정,
+      App Store 와 TestFlight 중 어디서 받은 앱인지, Cloudflare 가 연결로부터 판단한 국가.</li>
+  <li><strong>무작위 기기 ID</strong> — 앱이 만들어 이 기기의 키체인에 두며, 동기화되지 않고,
+      Apple 계정이나 다른 앱의 식별자와 연결되지 않습니다. 무작위 세션 ID 는 앱을 한 번 쓰는 동안의
+      이벤트를 묶습니다.</li>
+</ul>
+<p><strong>보내지 않는 것:</strong> 노트와 대화의 글, 제목, 태그, 검색어, 링크, 파일 · 컬렉션
+이름, AI 에 보낸 질문과 받은 답, 오류 메시지, API 키, 이름 · 이메일 주소 · Apple 계정.</p>
+<p>집계는 <code>collect.eoh-labs.com</code>(개발자가 운영하는 Cloudflare Worker)으로 가며, 분석을
+위해 PostHog 의 EU 서버로 전달됩니다. IP 주소는 요청을 전달하고 요청 횟수를 제한하는 데에만
+쓰이며 집계와 함께 저장되지 않습니다. 집계는 앱이나 웹사이트를 넘나드는 추적에 쓰이지 않고,
+판매하거나 공유하지 않으며, 최대 1년간 보관합니다. 디버그 · 테스트 빌드는 아무것도 보내지
+않습니다.</p>
+<p>기기 ID 는 설정 › 정보에 표시됩니다. 그 ID 의 집계를 지우려면 8절의 주소로 ID 를 보내
+주세요.</p>
+
 <h2>3. 개발자가 받는 것</h2>
-<p><strong>없습니다.</strong> 백엔드 서버도, 텔레메트리도, 분석 SDK도, 서드파티 추적·크래시
-리포팅 라이브러리도 앱에 없습니다. 진단 로그는 기기에 남으며 Apple 시스템 로깅을 통해
-기록되고, 노트 내용은 의도적으로 제외합니다.</p>
+<p>2.6절의 익명 사용 통계뿐입니다. 서드파티 추적 · 광고 · 크래시 리포팅 라이브러리는 앱에
+없습니다. 진단 로그는 기기에 남으며 Apple 시스템 로깅을 통해 기록되고, 노트 내용은 의도적으로
+제외합니다.</p>
 <p>문의 메일을 보내면 개발자는 그 메일에 직접 담은 내용만 보게 됩니다.</p>
 
 <h2>4. 기기 권한</h2>
@@ -312,10 +369,12 @@ effective date.</p>
   <li><strong>API 키</strong> — 키를 비우면 키체인에서 제거됩니다.</li>
   <li><strong>전체</strong> — 앱을 삭제하면 로컬 데이터베이스가 사라집니다. 노트는 사용자의
       파일이므로 <em>Rambledump</em> 폴더를 직접 삭제하기 전까지 iCloud Drive에 남습니다.</li>
+  <li><strong>사용 통계</strong> — 설정 › 정보의 기기 ID 를 메일로 보내 주시면 그 ID 로 기록된
+      집계를 삭제합니다.</li>
 </ul>
 
 <h2>6. 아동</h2>
-<p>Rambledump는 아동을 대상으로 하지 않으며, 누구로부터도 데이터를 수집하지 않습니다.</p>
+<p>Rambledump는 아동을 대상으로 하지 않으며, 누구의 개인정보도 의도적으로 수집하지 않습니다.</p>
 
 <h2>7. 변경</h2>
 <p>이 방침이 변경되면 새 시행일과 함께 이 주소에 개정판을 게시합니다.</p>
