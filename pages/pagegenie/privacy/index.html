@@ -80,6 +80,10 @@ you can switch that off.</p>
       <td>This browser only, unencrypted in the extension's local storage, which web pages
           and the extension's in-page scripts cannot read. They are never synced or
           uploaded.</td></tr>
+  <tr><td>The sites you let the AI act on without asking, and whether it acts without asking
+          everywhere (section 2.1)</td>
+      <td>This browser only, in the extension's local storage, until you remove them in
+          Settings › Advanced. They are not synced.</td></tr>
   <tr><td>The random ID of the anonymous usage counts, and counts not yet sent
           (section 2.6)</td>
       <td>This browser only, in the extension's local storage. Counts are sent within minutes,
@@ -108,14 +112,18 @@ developer:</p>
 <p>What is sent depends on what you do:</p>
 <ul>
   <li><strong>A question in the side panel</strong>: your question and the earlier turns of
-      the conversation; the page's title and address; what you picked on the page, or the
-      page's text if you picked nothing, frames other sites put in the page included; what is
+      the conversation; the page's title and address; what you picked on the page and on the
+      window's other tabs, except items you switch off, or the page's text if you picked nothing, frames other sites put in the page included; what is
       typed or chosen in the fields of what goes, never a password, a one-time code or a card's
       number; pictures in what you picked; library items you
       attach; and your profile, if it is on. The side panel shows what goes before you
       send.</li>
   <li><strong>The in-page bubble and card</strong>: the text or element you selected, the
       pictures in an element you picked, and the instruction of the action you pressed.</li>
+  <li><strong>A Watch you start</strong> in the side panel: while it runs, each time the
+      items it watches change, what changed goes to the AI with your instruction, and its answer
+      is kept as a conversation. It ends when you end it, close the side panel, or its tab
+      leaves the page.</li>
   <li><strong>A capture you ask about</strong>: the picture goes to the AI with your
       questions from that tab, as pictures you pick do, until you remove it. Taking a capture
       sends nothing: the picture is made in your browser and put on your clipboard, and
@@ -134,7 +142,10 @@ developer:</p>
   <li><strong>Act on pages</strong>, off until you turn it on in the side panel: the AI may
       also click, type, choose, scroll, go to pages and open tabs. It acts at once on the page
       you ask about; before it acts in another tab, opens a page or goes to another site, it
-      asks you to Allow or Deny. What it reads as it works goes to the AI, as above.</li>
+      asks you to Deny, Allow, or Always allow on that site, after which it acts on that site
+      and its subdomains in any tab without asking. With Act on pages without asking switched on
+      in Settings › Advanced, it asks nothing first, and a page it reads can steer it to other
+      sites. What it reads as it works goes to the AI, as above.</li>
   <li><strong>Your profile, when you ask for one</strong>: recent conversations go to the
       AI, which writes a short profile of you.</li>
   <li><strong>Model lists</strong>: PageGenie asks each service you set up which models it
@@ -214,6 +225,10 @@ your computer, and PageGenie connects to it there (127.0.0.1).</p>
       its own. PageGenie does not control what it does with it.</li>
   <li>It can read and act on your open tabs, except incognito tabs, browser pages and the
       Chrome Web Store.</li>
+  <li>A password you pipe into <code>pagegenie-agent secret</code> stays on this computer,
+      sealed in a file only its handle opens, for at most 5 minutes. The program and its AI
+      service get only the handle; PageGenie types the password once, only on the site it was
+      kept for and only into a password, code or card field, and keeps none of it.</li>
   <li>None of it goes to the developer: only that local agent tools were used is counted
       (section 2.6). PageGenie connects only to a server on this computer, and the server takes
       only PageGenie: no web page can connect to it.</li>
@@ -334,7 +349,8 @@ agent tools never act on incognito tabs. Nothing done in an incognito window is 
       you switch off the anonymous usage counts, which deletes their random ID and the counts
       not yet sent; to have the counts already sent deleted, email the ID shown there
       (section 2.6).</li>
-  <li><strong>Settings › Advanced</strong>: turn off AI tools. <strong>The side panel</strong>:
+  <li><strong>Settings › Advanced</strong>: turn off AI tools, remove the sites the AI acts on
+      without asking, and switch off Act on pages without asking. <strong>The side panel</strong>:
       turn off Act on pages.</li>
   <li><strong>Settings › Agents</strong>: switch off local agent tools. Removing PageGenie's
       server from your agent (<code>claude mcp remove pagegenie</code> in Claude Code) stops it
@@ -396,6 +412,9 @@ PageGenie 계정도, 추적도, 광고도 없습니다. PageGenie가 보관하�
       <td>이 브라우저에만, 확장 프로그램의 로컬 저장소에 암호화 없이 저장됩니다. 웹페이지와
           확장 프로그램의 페이지 내 스크립트는 이를 읽을 수 없습니다. 동기화되거나
           업로드되지 않습니다.</td></tr>
+  <tr><td>AI가 묻지 않고 조작하는 사이트와, 어디서나 묻지 않고 조작할지 여부(2.1절)</td>
+      <td>이 브라우저에만, 확장 프로그램의 로컬 저장소에 있으며 설정 › 고급에서 지울 때까지
+          남습니다. 동기화되지 않습니다.</td></tr>
   <tr><td>익명 사용 통계의 무작위 ID와 아직 보내지 않은 집계(2.6절)</td>
       <td>이 브라우저에만, 확장 프로그램의 로컬 저장소에 있습니다. 집계는 몇 분 안에 보내며,
           7일 안에 보내지 못한 것은 버립니다.</td></tr>
@@ -422,12 +441,15 @@ PageGenie 계정도, 추적도, 광고도 없습니다. PageGenie가 보관하�
 <p>전송되는 내용은 무엇을 하느냐에 따라 다릅니다.</p>
 <ul>
   <li><strong>사이드 패널에서 질문</strong>: 질문과 그 대화의 이전 내용, 페이지 제목과 주소,
-      페이지에서 고른 부분(고르지 않았으면 다른 사이트가 페이지에 넣은 프레임까지 포함한 페이지
-      텍스트), 그 안의 입력칸에 입력하거나 고른 값(비밀번호, 일회용 코드, 카드 번호는 보내지
+      페이지와 창의 다른 탭에서 고른 부분(끈 항목은 빼며, 고르지 않았으면 다른 사이트가 페이지에
+      넣은 프레임까지 포함한 페이지 텍스트), 그 안의 입력칸에 입력하거나 고른 값(비밀번호, 일회용 코드, 카드 번호는 보내지
       않음), 고른 부분에 있는 그림, 첨부한
       라이브러리 항목, 그리고 켜 둔 경우 프로필. 보내기 전에 사이드 패널에서 무엇이 가는지
       보여줍니다.</li>
   <li><strong>페이지 안의 버블과 카드</strong>: 선택한 텍스트나 요소, 고른 요소 안의 그림, 누른 작업의 지시문.</li>
+  <li><strong>사이드 패널에서 시작한 지켜보기</strong>: 실행되는 동안 지켜보는 항목이 바뀔 때마다
+      바뀐 내용이 지시문과 함께 AI로 가고, 답변은 대화로 보관됩니다. 종료하거나, 사이드 패널을
+      닫거나, 그 탭이 페이지를 떠나면 끝납니다.</li>
   <li><strong>묻기를 누른 캡처</strong>: 고른 그림처럼, 빼기 전까지 그 탭에서 하는 질문과 함께
       그림이 AI로 갑니다. 캡처를 찍는 것만으로는 아무것도 전송되지 않습니다. 그림은 브라우저
       안에서 만들어져 클립보드에 들어가고, 다운로드하면 내 컴퓨터에 파일로 저장됩니다.</li>
@@ -441,8 +463,10 @@ PageGenie 계정도, 추적도, 광고도 없습니다. PageGenie가 보관하�
       도구는 시크릿 탭, 브라우저 페이지, Chrome 웹 스토어를 읽지 않습니다.</li>
   <li><strong>페이지 조작</strong>(사이드 패널에서 켜기 전까지 꺼져 있음): AI가 클릭, 입력, 선택,
       스크롤, 페이지 이동, 탭 열기까지 할 수 있습니다. 질문한 페이지에서는 바로 작업하고, 다른
-      탭에서 작업하거나 페이지를 열거나 다른 사이트로 가기 전에는 허용할지 거부할지 묻습니다.
-      작업하며 읽은 내용은 위와 같이 AI로 갑니다.</li>
+      탭에서 작업하거나 페이지를 열거나 다른 사이트로 가기 전에는 거부, 허용, 그 사이트에서 항상
+      허용 중 하나를 묻습니다. 항상 허용한 사이트와 그 하위 도메인에서는 이후 어느 탭에서든 묻지
+      않고 작업합니다. 설정 › 고급에서 ‘묻지 않고 페이지 조작’을 켜면 먼저 묻지 않으며, 읽은
+      페이지가 AI를 다른 사이트로 이끌 수 있습니다. 작업하며 읽은 내용은 위와 같이 AI로 갑니다.</li>
   <li><strong>프로필(요청한 경우)</strong>: 최근 대화를 AI에 보내 사용자에 관한 짧은 프로필을
       쓰게 합니다.</li>
   <li><strong>모델 목록</strong>: 설정한 각 서비스에 어떤 모델을 제공하는지 묻습니다.</li>
@@ -508,6 +532,10 @@ PageGenie의 MCP 서버(<code>pagegenie-agent</code>)를 추가하면, 그 프�
   <li>그 프로그램은 이를 자신이 쓰는 AI 서비스로 보낼 수 있으며, 이는 그 서비스와 프로그램의
       약관을 따릅니다. PageGenie는 그 프로그램이 이를 어떻게 쓰는지 통제하지 않습니다.</li>
   <li>시크릿 탭, 브라우저 페이지, Chrome 웹 스토어를 제외한 열린 탭을 읽고 조작할 수 있습니다.</li>
+  <li><code>pagegenie-agent secret</code>에 넘긴 비밀번호는 이 컴퓨터에서 핸들로만 열 수 있는
+      파일에 봉인되어 최대 5분간 남습니다. 그 프로그램과 AI 서비스는 핸들만 받으며, PageGenie는
+      비밀번호를 보관할 때 지정한 사이트의 비밀번호·코드·카드 입력칸에 한 번만 입력하고 아무것도
+      보관하지 않습니다.</li>
   <li>그 내용은 개발자에게 가지 않습니다. 로컬 에이전트 도구를 썼다는 사실만 집계됩니다(2.6절).
       PageGenie는 이 컴퓨터 안의 서버에만 연결하고, 서버는 PageGenie만 받아들이므로 웹페이지는
       접속할 수 없습니다.</li>
@@ -612,8 +640,8 @@ ID가 표시됩니다. 그 ID로 기록된 집계를 지우려면 9절의 주소
       대화와 보관한 그룹을 내 컴퓨터의 폴더로 내보내거나 폴더에서 가져올 수도 있으며, 이때 다른
       곳으로 전송되는 것은 없습니다. 익명 사용 통계도 이곳에서 끄며, 끄면 무작위 ID와 아직 보내지
       않은 집계가 삭제됩니다. 이미 보낸 집계를 지우려면 이곳에 표시된 ID를 메일로 보내 주세요(2.6절).</li>
-  <li><strong>설정 › 고급</strong>: AI 도구를 끌 수 있습니다. <strong>사이드 패널</strong>: 페이지
-      조작을 끌 수 있습니다.</li>
+  <li><strong>설정 › 고급</strong>: AI 도구를 끄고, 묻지 않고 조작하는 사이트를 지우고, ‘묻지 않고
+      페이지 조작’을 끌 수 있습니다. <strong>사이드 패널</strong>: 페이지 조작을 끌 수 있습니다.</li>
   <li><strong>설정 › 에이전트</strong>: 로컬 에이전트 도구를 끌 수 있습니다. 에이전트에서 PageGenie
       서버를 지우면(Claude Code에서는 <code>claude mcp remove pagegenie</code>) 더는 실행되지
       않습니다.</li>
